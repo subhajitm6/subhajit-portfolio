@@ -1,261 +1,293 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { HiChevronLeft, HiChevronRight } from 'react-icons/hi';
+import { HiX, HiArrowsExpand } from 'react-icons/hi';
 
 const ProfileGallery = ({ images = [] }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isBlinking, setIsBlinking] = useState(false);
-  const containerRef = useRef(null);
-  const lastScrollTime = useRef(0);
-  const blinkTimeoutRef = useRef(null);
+  const [isOverlayOpen, setIsOverlayOpen] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [mounted, setMounted] = useState(false);
 
-  const triggerBlink = useCallback(() => {
-    if (blinkTimeoutRef.current) clearTimeout(blinkTimeoutRef.current);
-    setIsBlinking(true);
-    blinkTimeoutRef.current = setTimeout(() => {
-      setIsBlinking(false);
-    }, 450);
+  useEffect(() => {
+    setMounted(true);
   }, []);
 
-  // Normalize images list: ensure at least 3 items for cinematic 3D representation
+  // Normalize images list: ensure at least 3 items for preview representation
   const items = React.useMemo(() => {
     if (!images || images.length === 0) return [];
     if (images.length === 1) return [images[0], images[0], images[0]];
     if (images.length === 2) {
-      // Repeat [img1, img2, img1, img2] so looping between 3 slots is completely natural
-      return [images[0], images[1], images[0], images[1]];
+      return [images[0], images[1], images[0]];
     }
     return images;
   }, [images]);
 
-  const count = items.length;
+  // Lock body scroll when overlay or lightbox is active
+  useEffect(() => {
+    if (isOverlayOpen || selectedImage) {
+      const originalOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      return () => {
+        document.body.style.overflow = originalOverflow;
+      };
+    }
+  }, [isOverlayOpen, selectedImage]);
 
-  const nextImage = useCallback(() => {
-    if (count <= 1) return;
-    triggerBlink();
-    setActiveIndex((prev) => (prev + 1) % count);
-  }, [count, triggerBlink]);
-
-  const prevImage = useCallback(() => {
-    if (count <= 1) return;
-    triggerBlink();
-    setActiveIndex((prev) => (prev - 1 + count) % count);
-  }, [count, triggerBlink]);
-
-  // Keyboard navigation (Left / Right arrow keys)
+  // Keyboard navigation & closing (Escape key)
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'ArrowLeft') {
-        prevImage();
-      } else if (e.key === 'ArrowRight') {
-        nextImage();
+      if (e.key === 'Escape') {
+        if (selectedImage) {
+          setSelectedImage(null);
+        } else if (isOverlayOpen) {
+          setIsOverlayOpen(false);
+        }
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [prevImage, nextImage]);
-
-  // Smooth mouse wheel navigation inside the carousel (throttled to avoid rapid skipping)
-  const handleWheel = (e) => {
-    const now = Date.now();
-    if (now - lastScrollTime.current < 400) return;
-
-    if (Math.abs(e.deltaY) > 20 || Math.abs(e.deltaX) > 20) {
-      if (e.deltaY > 0 || e.deltaX > 0) {
-        nextImage();
-      } else {
-        prevImage();
-      }
-      lastScrollTime.current = now;
-    }
-  };
-
-  // Drag / Touch Swipe gesture handling
-  const [dragStartX, setDragStartX] = useState(null);
-
-  const handleDragStart = (clientX) => {
-    setDragStartX(clientX);
-  };
-
-  const handleDragEnd = (clientX) => {
-    if (dragStartX === null) return;
-    const diff = dragStartX - clientX;
-    const threshold = 40;
-    if (diff > threshold) {
-      nextImage();
-    } else if (diff < -threshold) {
-      prevImage();
-    }
-    setDragStartX(null);
-  };
+  }, [isOverlayOpen, selectedImage]);
 
   if (items.length === 0) return null;
 
-  // Determine relative position (-1: left, 0: center, 1: right)
-  const getPosition = (index) => {
-    const diff = (index - activeIndex + count) % count;
-    if (diff === 0) return 'center';
-    if (diff === 1 || diff === count - 1) {
-      return diff === 1 ? 'right' : 'left';
-    }
-    return 'hidden';
-  };
+  // The 3 initial preview slots (0: left, 1: center, 2: right)
+  const previewItems = [
+    items[(items.length - 1) % items.length],
+    items[0],
+    items[1 % items.length],
+  ];
 
   return (
-    <div
-      ref={containerRef}
-      onWheel={handleWheel}
-      onTouchStart={(e) => handleDragStart(e.touches[0].clientX)}
-      onTouchEnd={(e) => handleDragEnd(e.changedTouches[0].clientX)}
-      onMouseDown={(e) => handleDragStart(e.clientX)}
-      onMouseUp={(e) => handleDragEnd(e.clientX)}
-      className="relative flex flex-col items-center select-none w-full max-w-[540px] sm:max-w-[620px] lg:max-w-[660px]"
-      style={{ perspective: '1100px' }}
-    >
-      {/* Background Cinematic Glows */}
-      <div className="absolute -inset-6 bg-gradient-to-r from-spidey-red/20 via-spidey-blue/20 to-spidey-red/20 blur-3xl rounded-full opacity-60 pointer-events-none animate-pulse-glow" />
-
-      {/* 3D Carousel Stage */}
+    <>
+      {/* 1. Initial Gallery View (Clean 3-image preview with hover cue) */}
       <div
-        className="relative w-full h-[400px] sm:h-[460px] md:h-[500px] flex items-center justify-center cursor-grab active:cursor-grabbing"
-        style={{ transformStyle: 'preserve-3d' }}
+        onClick={() => setIsOverlayOpen(true)}
+        className="group relative flex flex-col items-center select-none w-full max-w-[540px] sm:max-w-[620px] lg:max-w-[660px] cursor-pointer"
+        style={{ perspective: '1100px' }}
+        title="Click to view full photo gallery"
       >
-        {items.map((item, index) => {
-          const pos = getPosition(index);
+        <div
+          className="relative w-full h-[380px] sm:h-[440px] md:h-[480px] flex items-center justify-center transition-transform duration-500 group-hover:scale-[1.02]"
+          style={{ transformStyle: 'preserve-3d' }}
+        >
+          {/* Left card */}
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[230px] sm:w-[270px] md:w-[310px] h-[330px] sm:h-[390px] md:h-[430px] transition-all duration-500 ease-out origin-center"
+            style={{
+              transform: 'translate(-50%, -50%) translateX(-48%) translateZ(-30px) rotateY(18deg) scale(0.86)',
+              zIndex: 20,
+              opacity: 0.75,
+            }}
+          >
+            <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[#4DB6D6]/30 bg-[#104E6F] shadow-lg">
+              <img
+                src={previewItems[0].src}
+                alt={previewItems[0].alt || 'Gallery photo'}
+                className="w-full h-full object-cover object-top select-none pointer-events-none"
+                draggable={false}
+              />
+              <div className="absolute inset-0 bg-[#0B2A3D]/40 transition-colors group-hover:bg-[#0B2A3D]/25" />
+            </div>
+          </div>
 
-          // 3D positioning styles for 3 visible cards
-          let transformStyle = '';
-          let zIndex = 10;
-          let opacity = 0;
-          let filter = 'blur(4px)';
-          let isInteractive = false;
+          {/* Right card */}
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[230px] sm:w-[270px] md:w-[310px] h-[330px] sm:h-[390px] md:h-[430px] transition-all duration-500 ease-out origin-center"
+            style={{
+              transform: 'translate(-50%, -50%) translateX(48%) translateZ(-30px) rotateY(-18deg) scale(0.86)',
+              zIndex: 20,
+              opacity: 0.75,
+            }}
+          >
+            <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[#4DB6D6]/30 bg-[#104E6F] shadow-lg">
+              <img
+                src={previewItems[2].src}
+                alt={previewItems[2].alt || 'Gallery photo'}
+                className="w-full h-full object-cover object-top select-none pointer-events-none"
+                draggable={false}
+              />
+              <div className="absolute inset-0 bg-[#0B2A3D]/40 transition-colors group-hover:bg-[#0B2A3D]/25" />
+            </div>
+          </div>
 
-          if (pos === 'center') {
-            transformStyle = 'translateX(0%) translateZ(60px) rotateY(0deg) scale(1)';
-            zIndex = 30;
-            opacity = 1;
-            filter = 'none';
-            isInteractive = true;
-          } else if (pos === 'left') {
-            transformStyle = 'translateX(-52%) translateZ(-40px) rotateY(26deg) scale(0.82)';
-            zIndex = 20;
-            opacity = 0.72;
-            filter = 'brightness(0.7) contrast(0.95)';
-            isInteractive = true;
-          } else if (pos === 'right') {
-            transformStyle = 'translateX(52%) translateZ(-40px) rotateY(-26deg) scale(0.82)';
-            zIndex = 20;
-            opacity = 0.72;
-            filter = 'brightness(0.7) contrast(0.95)';
-            isInteractive = true;
-          } else {
-            transformStyle = 'translateX(0%) translateZ(-160px) scale(0.5)';
-            zIndex = 0;
-            opacity = 0;
-          }
-
-          return (
-            <div
-              key={index}
-              onClick={() => {
-                if (pos === 'left') prevImage();
-                if (pos === 'right') nextImage();
-              }}
-              className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] sm:w-[280px] md:w-[320px] h-[340px] sm:h-[400px] md:h-[450px] transition-all duration-500 ease-out origin-center ${
-                pos === 'center' ? 'cursor-default' : 'cursor-pointer hover:opacity-90'
-              }`}
-              style={{
-                transform: `translate(-50%, -50%) ${transformStyle}`,
-                zIndex,
-                opacity,
-                filter,
-                pointerEvents: isInteractive ? 'auto' : 'none',
-              }}
-            >
-              {/* Card Container */}
-              <div
-                className={`relative w-full h-full rounded-2xl overflow-hidden border shadow-2xl transition-all duration-300 ${
-                  pos === 'center'
-                    ? 'border-spidey-red/50 shadow-[0_0_30px_rgba(225,29,72,0.35)]'
-                    : 'border-white/10 hover:border-spidey-blue/40 shadow-xl'
-                }`}
-              >
-                <img
-                  src={item.src}
-                  alt={item.alt || 'Portfolio photo'}
-                  className="w-full h-full object-cover object-top pointer-events-none select-none"
-                  draggable={false}
-                />
-
-                {/* Sublte Glass Gradient on sides */}
-                {pos !== 'center' && (
-                  <div className="absolute inset-0 bg-spidey-black/30 backdrop-blur-[0.5px] transition-colors" />
-                )}
-
-                {/* Center Card Corner Accents */}
-                {pos === 'center' && (
-                  <>
-                    <div className="absolute -top-1 -right-1 w-6 h-6 border-t-2 border-r-2 border-spidey-red" />
-                    <div className="absolute -bottom-1 -left-1 w-6 h-6 border-b-2 border-l-2 border-spidey-blue" />
-                  </>
-                )}
+          {/* Center main card */}
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[240px] sm:w-[280px] md:w-[320px] h-[340px] sm:h-[400px] md:h-[450px] transition-all duration-500 ease-out origin-center"
+            style={{
+              transform: 'translate(-50%, -50%) translateX(0%) translateZ(40px) rotateY(0deg) scale(1)',
+              zIndex: 30,
+              opacity: 1,
+            }}
+          >
+            <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[#1EFEA0] group-hover:border-[#4DB6D6] bg-[#104E6F] shadow-xl transition-colors duration-300">
+              <img
+                src={previewItems[1].src}
+                alt={previewItems[1].alt || 'Gallery photo'}
+                className="w-full h-full object-cover object-top select-none pointer-events-none"
+                draggable={false}
+              />
+              {/* Subtle hover overlay badge */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B2A3D]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#104E6F]/90 border border-[#1EFEA0]/40 text-[#E6F6FF] text-xs font-mono tracking-wider">
+                  <HiArrowsExpand className="w-3.5 h-3.5 text-[#1EFEA0]" />
+                  Open Gallery
+                </span>
               </div>
             </div>
-          );
-        })}
+          </div>
+        </div>
 
-        {/* Navigation Arrow Overlays */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            prevImage();
-          }}
-          aria-label="Previous image"
-          className="absolute -left-2 sm:left-2 top-1/2 -translate-y-1/2 z-40 p-2.5 rounded-full bg-slate-900/80 hover:bg-spidey-red text-white backdrop-blur-md border border-white/10 shadow-xl transition-all duration-200 hover:scale-110 active:scale-95"
-        >
-          <HiChevronLeft className="w-5 h-5" />
-        </button>
-
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            nextImage();
-          }}
-          aria-label="Next image"
-          className="absolute -right-2 sm:right-2 top-1/2 -translate-y-1/2 z-40 p-2.5 rounded-full bg-slate-900/80 hover:bg-spidey-blue text-white backdrop-blur-md border border-white/10 shadow-xl transition-all duration-200 hover:scale-110 active:scale-95"
-        >
-          <HiChevronRight className="w-5 h-5" />
-        </button>
+        {/* Minimal indicator pill */}
+        <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#104E6F]/70 border border-[#4DB6D6]/30 text-[11px] font-mono text-[#A9E4F7] group-hover:border-[#1EFEA0]/50 group-hover:text-[#E6F6FF] transition-all">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#1EFEA0]" />
+          <span>{images.length} Photos • Click to expand</span>
+        </div>
       </div>
 
-      {/* Pagination Indicators - Showing exactly 3 slots (Left, Center, Right) */}
-      <div className="mt-3 flex items-center gap-2 z-30 px-3 py-1.5 rounded-full bg-slate-950/70 backdrop-blur-md border border-white/10 shadow-lg">
-        {[-1, 0, 1].map((offset) => {
-          const isCenter = offset === 0;
-          return (
-            <button
-              key={offset}
-              onClick={() => {
-                if (offset === -1) prevImage();
-                if (offset === 1) nextImage();
-              }}
-              aria-label={
-                isCenter ? 'Current center image' : offset === -1 ? 'Previous image' : 'Next image'
-              }
-              className={`h-2 rounded-full transition-all duration-300 ${
-                isCenter
-                  ? isBlinking
-                    ? 'w-7 bg-spidey-blue shadow-[0_0_12px_#0284C7] animate-pulse'
-                    : 'w-7 bg-spidey-red shadow-[0_0_8px_#E11D48]'
-                  : 'w-2.5 bg-white/30 hover:bg-white/60'
-              }`}
-            />
-          );
-        })}
-      </div>
-    </div>
+      {/* Portals to body: Guarantees floating modals appear completely above Navbar (z-[9990]+) */}
+      {mounted &&
+        createPortal(
+          <>
+            {/* 2. Floating Gallery Overlay / Modal */}
+            <AnimatePresence>
+              {isOverlayOpen && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.25 }}
+                  onClick={() => setIsOverlayOpen(false)}
+                  className="fixed inset-0 z-[9990] bg-[#0B2A3D]/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-8"
+                >
+                  {/* Modal Container */}
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95, y: 15 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.95, y: 15 }}
+                    transition={{ duration: 0.3, ease: 'easeOut' }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="relative w-full max-w-6xl max-h-[92vh] flex flex-col rounded-3xl bg-[#0B2A3D] border border-[#4DB6D6]/30 shadow-2xl overflow-hidden"
+                  >
+                    {/* Header Bar */}
+                    <div className="flex items-center justify-between px-6 py-4 border-b border-[#4DB6D6]/20 bg-[#104E6F]/40 flex-shrink-0">
+                      <div className="flex items-center gap-3">
+                        <span className="w-2.5 h-2.5 rounded-full bg-[#1EFEA0]" />
+                        <div>
+                          <h3 className="text-base sm:text-lg font-bold font-heading text-[#E6F6FF]">
+                            Photo Gallery
+                          </h3>
+                          <p className="text-xs text-[#A9E4F7]">
+                            {images.length} Curated Portraits & Moments
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Close Button */}
+                      <button
+                        type="button"
+                        onClick={() => setIsOverlayOpen(false)}
+                        aria-label="Close gallery"
+                        className="p-2 rounded-xl bg-[#0B2A3D] hover:bg-[#104E6F] text-[#A9E4F7] hover:text-[#E6F6FF] border border-[#4DB6D6]/30 hover:border-[#1EFEA0]/50 transition-all cursor-pointer"
+                      >
+                        <HiX className="w-5 h-5" />
+                      </button>
+                    </div>
+
+                    {/* Scrollable Gallery Content — Modern Masonry / Irregular Grid */}
+                    <div className="overflow-y-auto p-4 sm:p-6 md:p-8 flex-1 scrollbar-thin">
+                      <div className="columns-1 sm:columns-2 lg:columns-3 gap-4 sm:gap-6 [column-fill:_balance]">
+                        {images.map((item, index) => {
+                          return (
+                            <motion.div
+                              key={index}
+                              initial={{ opacity: 0, y: 20 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.4, delay: index * 0.05 }}
+                              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                              onClick={() => setSelectedImage(item)}
+                              className="group/card mb-4 sm:mb-6 break-inside-avoid relative rounded-2xl overflow-hidden border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/60 bg-[#104E6F]/50 transition-all cursor-pointer shadow-md"
+                            >
+                              <img
+                                src={item.src}
+                                alt={item.alt || `Photo ${index + 1}`}
+                                className="w-full h-auto object-cover block transition-transform duration-500 group-hover/card:scale-105"
+                                loading="lazy"
+                              />
+                              <div className="absolute inset-0 bg-gradient-to-t from-[#0B2A3D]/90 via-[#0B2A3D]/20 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                                <p className="text-xs sm:text-sm font-semibold text-[#E6F6FF]">
+                                  {item.alt || `Photo ${index + 1}`}
+                                </p>
+                                <span className="text-[10px] text-[#1EFEA0] mt-1 font-mono flex items-center gap-1">
+                                  <HiArrowsExpand className="w-3 h-3" />
+                                  Click to expand
+                                </span>
+                              </div>
+                            </motion.div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Footer status */}
+                    <div className="px-6 py-3 border-t border-[#4DB6D6]/20 bg-[#104E6F]/30 flex items-center justify-between text-xs text-[#A9E4F7]">
+                      <span>Click any image for full view</span>
+                      <span className="font-mono text-[#1EFEA0]">Press ESC to close</span>
+                    </div>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {/* 3. Lightbox View for individual enlarged image */}
+            <AnimatePresence>
+              {selectedImage && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  onClick={() => setSelectedImage(null)}
+                  className="fixed inset-0 z-[9995] bg-[#0B2A3D]/95 backdrop-blur-lg flex items-center justify-center p-4 sm:p-8"
+                >
+                  {/* Close Button Top Right */}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedImage(null)}
+                    aria-label="Close photo view"
+                    className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 p-2.5 rounded-full bg-[#104E6F] hover:bg-[#1EFEA0] text-[#E6F6FF] hover:text-[#0B2A3D] border border-[#4DB6D6]/40 transition-all cursor-pointer shadow-lg"
+                  >
+                    <HiX className="w-6 h-6" />
+                  </button>
+
+                  {/* Enlarged Photo Container */}
+                  <motion.div
+                    initial={{ scale: 0.9, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.9, opacity: 0 }}
+                    transition={{ duration: 0.25, ease: 'easeOut' }}
+                    onClick={(e) => e.stopPropagation()}
+                    className="relative max-w-4xl max-h-[85vh] rounded-2xl overflow-hidden border border-[#4DB6D6]/40 bg-[#104E6F]/30 shadow-2xl flex flex-col items-center"
+                  >
+                    <img
+                      src={selectedImage.src}
+                      alt={selectedImage.alt || 'Enlarged photo'}
+                      className="max-w-full max-h-[75vh] object-contain rounded-t-xl"
+                    />
+                    {selectedImage.alt && (
+                      <div className="w-full px-5 py-3 bg-[#0B2A3D] border-t border-[#4DB6D6]/20 text-center">
+                        <p className="text-sm font-medium text-[#E6F6FF]">
+                          {selectedImage.alt}
+                        </p>
+                      </div>
+                    )}
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </>,
+          document.body
+        )}
+    </>
   );
 };
 

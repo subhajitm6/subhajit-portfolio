@@ -23,44 +23,10 @@ const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-spidey-black"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden"
     >
-      {/* Cinematic Background Glows */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[60%] h-[60%] bg-spidey-red/20 blur-[150px] rounded-full animate-pulse-glow" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[60%] h-[60%] bg-spidey-blue/20 blur-[150px] rounded-full animate-pulse-glow" style={{ animationDelay: '2s' }} />
-      </div>
-
-      {/* Floating Particles/Dust */}
-      <div className="absolute inset-0 pointer-events-none">
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute bg-white/10 rounded-full animate-particle-float"
-            style={{
-              width: Math.random() * 4 + 'px',
-              height: Math.random() * 4 + 'px',
-              left: Math.random() * 100 + '%',
-              top: Math.random() * 100 + '%',
-              animationDelay: Math.random() * 10 + 's',
-              animationDuration: (Math.random() * 10 + 15) + 's'
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Subtle Web Overlay */}
+      {/* Background Grid Pattern Overlay */}
       <div className="absolute inset-0 opacity-10 pointer-events-none bg-web" />
-
-      {/* Web Swing Line Component */}
-      <motion.div 
-        className="absolute top-0 right-[15%] w-[1px] h-[300px] bg-white/20 origin-top animate-web-swing hidden md:block"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1 }}
-      >
-        <div className="absolute bottom-0 left-[-4px] w-2 h-2 rounded-full bg-spidey-red shadow-[0_0_10px_#E11D48]" />
-      </motion.div>
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-20 lg:py-0 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -73,8 +39,8 @@ const Hero = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="text-5xl sm:text-7xl lg:text-8xl font-bold mb-6 tracking-tight font-heading"
           >
-            <span className="text-white">Hi, I'm </span>
-            <span className="text-spidey-red drop-shadow-[0_0_15px_rgba(225,29,72,0.5)]">Subhajit Manna</span>
+            <span className="text-[#E6F6FF]">Hi, I'm </span>
+            <span className="text-[#4DB6D6]">Subhajit Manna</span>
           </motion.h1>
 
           {/* Typing Animation Subheading */}
@@ -84,7 +50,7 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="mb-8 min-h-[40px] flex items-center"
           >
-            <h2 className="text-xl sm:text-3xl font-display text-spidey-blue tracking-widest uppercase">
+            <h2 className="text-xl sm:text-3xl font-display text-[#1EFEA0] tracking-widest uppercase">
               Full Stack Developer
             </h2>
           </motion.div>
@@ -95,7 +61,7 @@ const Hero = () => {
              transition={{ delay: 0.6 }}
              className="mb-10"
           >
-            <span className="text-lg sm:text-2xl font-light text-slate-300 italic opacity-80">
+            <span className="text-lg sm:text-2xl font-light text-[#A9E4F7] italic">
               <TypeAnimation
                 sequence={[
                   'Laravel & React.js Full Stack Specialist',
@@ -123,14 +89,14 @@ const Hero = () => {
             className="flex flex-col sm:flex-row items-center gap-6"
           >
             <Link to="projects" smooth duration={500} offset={-80} className="w-full sm:w-auto">
-              <button className="w-full sm:w-auto btn-spidey group flex items-center justify-center gap-2">
+              <button className="w-full sm:w-auto btn-primary group flex items-center justify-center gap-2">
                 <span>View Projects</span>
                 <HiArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
               </button>
             </Link>
 
             <a href="/resume.pdf" className="w-full sm:w-auto" download>
-              <button className="w-full sm:w-auto btn-outline-spidey flex items-center justify-center gap-2">
+              <button className="w-full sm:w-auto btn-outline flex items-center justify-center gap-2">
                 <HiDownload className="w-4 h-4" />
                 <span>Download Resume</span>
               </button>
@@ -140,30 +106,24 @@ const Hero = () => {
 
         {/* Right Section: Interactive Profile Gallery */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, rotate: 5 }}
-          animate={{ opacity: 1, scale: 1, rotate: 0 }}
-          transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
           className="relative order-2 flex justify-center lg:justify-end"
         >
           <ProfileGallery images={profileImages} />
         </motion.div>
       </div>
 
-      {/* Corner Web Decoration */}
-      <div className="absolute top-0 right-0 w-64 h-64 opacity-20 pointer-events-none overflow-hidden">
-        <div className="absolute top-[-50px] right-[-50px] w-full h-full border-[1px] border-spidey-red rounded-full rotate-45" />
-        <div className="absolute top-[-30px] right-[-30px] w-full h-full border-[1px] border-spidey-red rounded-full rotate-45" />
-      </div>
-
       {/* Scroll Down Indicator */}
       <motion.div
-        animate={{ y: [0, 10, 0] }}
+        animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 cursor-pointer opacity-50 hover:opacity-100 transition-opacity"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 cursor-pointer opacity-80 hover:opacity-100 transition-opacity"
       >
         <Link to="about" smooth duration={500}>
-          <div className="w-6 h-10 border-2 border-white/20 rounded-full flex justify-center pt-2">
-            <div className="w-1 h-2 bg-spidey-red rounded-full" />
+          <div className="w-6 h-10 border border-[#4DB6D6]/40 rounded-full flex justify-center pt-2">
+            <div className="w-1.5 h-2 bg-[#1EFEA0] rounded-full" />
           </div>
         </Link>
       </motion.div>

@@ -11,8 +11,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CustomCursor from './components/ui/CustomCursor';
 import ScrollProgress from './components/ui/ScrollProgress';
-import MovingSpider from './components/ui/MovingSpider';
-import SpiderWebs from './components/ui/SpiderWebs';
+import AbstractBackground from './components/ui/AbstractBackground';
 
 function App() {
   useEffect(() => {
@@ -44,7 +43,6 @@ function App() {
           });
         },
         (error) => {
-          // Log permission denial or other errors gracefully
           console.log('Visitor geolocation access declined or unavailable:', error.message);
         },
         {
@@ -58,9 +56,8 @@ function App() {
     }
   }, []);
 
-
   return (
-    <div className="relative bg-spidey-dark min-h-screen overflow-x-hidden transition-colors duration-500">
+    <div className="relative bg-[#0B2A3D] min-h-screen text-[#E6F6FF] overflow-x-hidden">
       <Navbar />
       <main className="relative z-10">
         <Hero />
@@ -74,19 +71,10 @@ function App() {
       </main>
       <Footer />
       
-      {/* UI Utilities on Top Layer */}
-      <SpiderWebs />
-      <MovingSpider />
+      {/* UI Utilities & Abstract Accents on Top Layer */}
+      <AbstractBackground />
       <ScrollProgress />
       <CustomCursor />
-      
-      {/* Background Web Pattern Overlay */}
-      <div className="fixed inset-0 pointer-events-none opacity-20 bg-web z-0" />
-      {/* Glow effects */}
-      <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0">
-        <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] bg-spidey-red/5 blur-[120px] rounded-full animate-pulse-glow" />
-        <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] bg-spidey-blue/5 blur-[120px] rounded-full animate-pulse-glow" style={{ animationDelay: '1.5s' }} />
-      </div>
     </div>
   );
 }

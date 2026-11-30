@@ -118,10 +118,9 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" className="section-padding relative bg-spidey-black overflow-hidden" ref={ref}>
+    <section id="contact" className="section-padding relative overflow-hidden" ref={ref}>
       {/* Background patterns */}
-      <div className="absolute inset-0 bg-web opacity-5 pointer-events-none" />
-      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-spidey-red/5 blur-[120px] rounded-full animate-pulse-glow" />
+      <div className="absolute inset-0 bg-web opacity-10 pointer-events-none" />
 
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Section Header */}
@@ -131,15 +130,15 @@ const Contact = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="text-sm font-display text-spidey-blue uppercase tracking-[0.4em] mb-4 block">
-            Signal Channel
+          <span className="text-sm font-display text-[#1EFEA0] uppercase tracking-[0.4em] mb-4 block">
+            Get In Touch
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-white">
-            Establish <span className="text-spidey-red">Link</span>
+          <h2 className="text-4xl md:text-6xl font-bold font-heading text-[#E6F6FF]">
+            Contact <span className="text-[#4DB6D6]">Me</span>
           </h2>
-          <div className="w-24 h-1 bg-spidey-blue mx-auto mt-6 rounded-full shadow-[0_0_10px_#1D4ED8]" />
-          <p className="text-slate-400 mt-6 max-w-lg mx-auto text-sm italic opacity-80">
-            Synchronize projects or initiate collaborative protocols. Responsive 24/7.
+          <div className="w-24 h-1 bg-gradient-to-r from-[#1EFEA0] to-[#4DB6D6] mx-auto mt-6 rounded-full" />
+          <p className="text-[#A9E4F7] mt-6 max-w-lg mx-auto text-sm italic opacity-90">
+            Feel free to reach out for collaboration, opportunities, or inquiries.
           </p>
         </motion.div>
 
@@ -151,50 +150,50 @@ const Contact = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="lg:col-span-3"
           >
-            <form onSubmit={handleSubmit} className="glass-card rounded-3xl p-8 sm:p-10 space-y-6 border border-white/5 relative overflow-hidden group">
+            <form onSubmit={handleSubmit} className="rounded-3xl p-8 sm:p-10 space-y-6 border border-[#4DB6D6]/20 bg-[#104E6F]/60 relative overflow-hidden group">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Identity</label>
+                  <label className="text-xs font-bold text-[#A9E4F7] uppercase tracking-widest ml-1">Your Name</label>
                   <input
                     type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Full Name"
-                    className={`w-full px-5 py-4 rounded-xl bg-slate-900/50 border ${errors.name ? 'border-spidey-red/70' : 'border-white/5'} text-white placeholder-slate-600 focus:border-spidey-red/50 focus:outline-none focus:ring-1 focus:ring-spidey-red/20 transition-all text-sm`}
+                    className={`w-full px-5 py-4 rounded-xl bg-[#0B2A3D] border ${errors.name ? 'border-[#1EFEA0]' : 'border-[#4DB6D6]/20'} text-[#E6F6FF] placeholder-[#A9E4F7]/40 focus:border-[#1EFEA0] focus:outline-none transition-all text-sm`}
                   />
-                  {errors.name && <p className="text-spidey-red text-[10px] uppercase tracking-wider ml-1">{errors.name}</p>}
+                  {errors.name && <p className="text-[#1EFEA0] text-[10px] uppercase tracking-wider ml-1">{errors.name}</p>}
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Frequency</label>
+                  <label className="text-xs font-bold text-[#A9E4F7] uppercase tracking-widest ml-1">Email Address</label>
                   <input
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="Email Address"
-                    className={`w-full px-5 py-4 rounded-xl bg-slate-900/50 border ${errors.email ? 'border-spidey-red/70' : 'border-white/5'} text-white placeholder-slate-600 focus:border-spidey-red/50 focus:outline-none focus:ring-1 focus:ring-spidey-red/20 transition-all text-sm`}
+                    placeholder="your.email@example.com"
+                    className={`w-full px-5 py-4 rounded-xl bg-[#0B2A3D] border ${errors.email ? 'border-[#1EFEA0]' : 'border-[#4DB6D6]/20'} text-[#E6F6FF] placeholder-[#A9E4F7]/40 focus:border-[#1EFEA0] focus:outline-none transition-all text-sm`}
                   />
-                  {errors.email && <p className="text-spidey-red text-[10px] uppercase tracking-wider ml-1">{errors.email}</p>}
+                  {errors.email && <p className="text-[#1EFEA0] text-[10px] uppercase tracking-wider ml-1">{errors.email}</p>}
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-bold text-slate-500 uppercase tracking-widest ml-1">Transmission</label>
+                <label className="text-xs font-bold text-[#A9E4F7] uppercase tracking-widest ml-1">Message</label>
                 <textarea
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   rows={5}
                   placeholder="Your message goes here..."
-                  className={`w-full px-5 py-4 rounded-xl bg-slate-900/50 border ${errors.message ? 'border-spidey-red/70' : 'border-white/5'} text-white placeholder-slate-600 focus:border-spidey-red/50 focus:outline-none focus:ring-1 focus:ring-spidey-red/20 transition-all text-sm resize-none`}
+                  className={`w-full px-5 py-4 rounded-xl bg-[#0B2A3D] border ${errors.message ? 'border-[#1EFEA0]' : 'border-[#4DB6D6]/20'} text-[#E6F6FF] placeholder-[#A9E4F7]/40 focus:border-[#1EFEA0] focus:outline-none transition-all text-sm resize-none`}
                 />
-                {errors.message && <p className="text-spidey-red text-[10px] uppercase tracking-wider ml-1">{errors.message}</p>}
+                {errors.message && <p className="text-[#1EFEA0] text-[10px] uppercase tracking-wider ml-1">{errors.message}</p>}
               </div>
 
               {status.message && (
-                <div className={`text-center py-2 px-4 rounded-lg text-sm font-medium ${status.type === 'success' ? 'bg-green-500/10 text-green-500 border border-green-500/20' :
-                  status.type === 'error' ? 'bg-spidey-red/10 text-spidey-red border border-spidey-red/20' :
-                    'bg-spidey-blue/10 text-spidey-blue border border-spidey-blue/20'
+                <div className={`text-center py-2 px-4 rounded-lg text-sm font-medium ${status.type === 'success' ? 'bg-[#1EFEA0]/15 text-[#1EFEA0] border border-[#1EFEA0]/30' :
+                  status.type === 'error' ? 'bg-[#104E6F] text-[#4DB6D6] border border-[#4DB6D6]' :
+                    'bg-[#4DB6D6]/15 text-[#4DB6D6] border border-[#4DB6D6]/30'
                   }`}>
                   {status.message}
                 </div>
@@ -203,17 +202,12 @@ const Contact = () => {
               <motion.button
                 type="submit"
                 disabled={isSubmitting}
-                whileHover={!isSubmitting ? { scale: 1.02 } : {}}
+                whileHover={!isSubmitting ? { scale: 1.01 } : {}}
                 whileTap={!isSubmitting ? { scale: 0.98 } : {}}
-                className={`btn-spidey w-full py-4 text-base shadow-[0_0_20px_rgba(225,29,72,0.3)] transition-all ${isSubmitting ? 'opacity-70 cursor-not-allowed grayscale' : 'hover:shadow-[0_0_30px_rgba(225,29,72,0.5)]'}`}
+                className={`w-full py-4 rounded-xl text-sm font-bold uppercase tracking-wider transition-all bg-[#1EFEA0] text-[#0B2A3D] hover:bg-[#4DB6D6] ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
               >
-                {isSubmitting ? 'Transmitting...' : 'Send Transmission'}
+                {isSubmitting ? 'Sending...' : 'Send Message'}
               </motion.button>
-
-              {/* Web corner Decoration */}
-              <div className="absolute top-0 right-0 w-32 h-32 opacity-5 pointer-events-none">
-                <div className="absolute top-[-20px] right-[-20px] w-full h-full border-t border-r border-spidey-red rounded-tr-[50px]" />
-              </div>
             </form>
           </motion.div>
 
@@ -228,20 +222,20 @@ const Contact = () => {
               <motion.a
                 key={info.label}
                 href={info.href}
-                target={info.label === 'LinkedIn' ? '_blank' : undefined}
-                rel={info.label === 'LinkedIn' ? 'noopener noreferrer' : undefined}
+                target={info.label === 'LinkedIn' || info.label === 'GitHub' ? '_blank' : undefined}
+                rel={info.label === 'LinkedIn' || info.label === 'GitHub' ? 'noopener noreferrer' : undefined}
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.6 + i * 0.1 }}
-                whileHover={{ scale: 1.05, x: 10 }}
-                className="glass rounded-2xl p-6 flex items-center gap-5 group border border-white/5 hover:border-spidey-blue/40 transition-all duration-300 shadow-xl"
+                whileHover={{ scale: 1.02, x: 6 }}
+                className="rounded-2xl p-6 flex items-center gap-5 group border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/50 transition-all duration-300 bg-[#104E6F]/60"
               >
-                <div className="p-4 rounded-xl bg-spidey-blue/10 text-spidey-blue group-hover:bg-spidey-blue group-hover:text-white transition-all shadow-lg group-hover:shadow-spidey-blue/40">
+                <div className="p-4 rounded-xl bg-[#0B2A3D] text-[#1EFEA0] group-hover:bg-[#1EFEA0] group-hover:text-[#0B2A3D] transition-all border border-[#4DB6D6]/20">
                   {info.icon}
                 </div>
                 <div>
-                  <p className="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-bold">{info.label}</p>
-                  <p className="text-sm text-white font-medium mt-1 truncate">{info.value}</p>
+                  <p className="text-[10px] text-[#A9E4F7] uppercase tracking-[0.2em] font-bold">{info.label}</p>
+                  <p className="text-sm text-[#E6F6FF] font-medium mt-1 truncate">{info.value}</p>
                 </div>
               </motion.a>
             ))}
@@ -251,14 +245,14 @@ const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.9 }}
-              className="glass rounded-2xl p-6 flex items-center gap-5 border border-white/5 shadow-xl bg-slate-900/40"
+              className="rounded-2xl p-6 flex items-center gap-5 border border-[#4DB6D6]/20 bg-[#104E6F]/60"
             >
-              <div className="p-4 rounded-xl bg-spidey-red/10 text-spidey-red shadow-lg">
+              <div className="p-4 rounded-xl bg-[#0B2A3D] text-[#1EFEA0] border border-[#4DB6D6]/20">
                 <HiLocationMarker className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[10px] text-slate-500 uppercase tracking-[0.2em] font-bold">Location</p>
-                <p className="text-sm text-white font-medium mt-1">India</p>
+                <p className="text-[10px] text-[#A9E4F7] uppercase tracking-[0.2em] font-bold">Location</p>
+                <p className="text-sm text-[#E6F6FF] font-medium mt-1">India</p>
               </div>
             </motion.div>
           </motion.div>

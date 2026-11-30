@@ -65,11 +65,9 @@ const Experience = () => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="experience" className="section-padding relative bg-spidey-dark overflow-hidden" ref={ref}>
-      {/* Background Web pattern corner */}
-      <div className="absolute top-0 right-0 w-80 h-80 opacity-5 pointer-events-none rotate-90">
-         <div className="absolute inset-0 border-[1px] border-spidey-red rounded-full scale-150" />
-      </div>
+    <section id="experience" className="section-padding relative overflow-hidden" ref={ref}>
+      {/* Background patterns */}
+      <div className="absolute inset-0 bg-web opacity-10 pointer-events-none" />
 
       <div className="max-w-5xl mx-auto relative z-10">
         {/* Section Header */}
@@ -79,19 +77,19 @@ const Experience = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-20"
         >
-          <span className="text-sm font-display text-spidey-red uppercase tracking-[0.4em] mb-4 block">
-            Battle Log
+          <span className="text-sm font-display text-[#1EFEA0] uppercase tracking-[0.4em] mb-4 block">
+            Career History
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-white">
-            Professional <span className="text-spidey-blue">Journey</span>
+          <h2 className="text-4xl md:text-6xl font-bold font-heading text-[#E6F6FF]">
+            Professional <span className="text-[#4DB6D6]">Journey</span>
           </h2>
-          <div className="w-24 h-1 bg-spidey-red mx-auto mt-6 rounded-full shadow-[0_0_10px_#E11D48]" />
+          <div className="w-24 h-1 bg-[#4DB6D6] mx-auto mt-6 rounded-full" />
         </motion.div>
 
         {/* Timeline container */}
         <div className="relative">
-          {/* Central Line - "The Web Thread" */}
-          <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-[2px] md:-translate-x-[1px] bg-gradient-to-b from-spidey-red via-spidey-blue to-spidey-red opacity-30 shadow-[0_0_10px_rgba(225,29,72,0.3)]" />
+          {/* Central Line */}
+          <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-[2px] md:-translate-x-[1px] bg-[#4DB6D6]/40" />
 
           <div className="space-y-16">
             {experiences.map((exp, i) => (
@@ -106,40 +104,33 @@ const Experience = () => {
               >
                 {/* Timeline Node */}
                 <div className="absolute left-[20px] md:left-1/2 top-0 -translate-x-1/2 flex items-center justify-center z-20">
-                  <motion.div 
-                    animate={{ scale: [1, 1.2, 1], boxShadow: ['0 0 0px #E11D48', '0 0 15px #E11D48', '0 0 0px #E11D48'] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className={`w-10 h-10 rounded-full border-2 border-spidey-red bg-spidey-black flex items-center justify-center p-2`}
-                  >
-                    <HiBriefcase className="text-spidey-blue w-full h-full" />
-                  </motion.div>
+                  <div className="w-10 h-10 rounded-full border-2 border-[#1EFEA0] bg-[#0B2A3D] flex items-center justify-center p-2 shadow-sm">
+                    <HiBriefcase className="text-[#4DB6D6] w-full h-full" />
+                  </div>
                 </div>
 
                 {/* Content Card */}
                 <div className={`w-full md:w-[45%] ml-12 md:ml-0 mt-2 md:mt-0`}>
-                  <motion.div
-                    whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
-                    className="glass-card rounded-2xl p-6 sm:p-8 border border-white/5 hover:border-spidey-red/40 transition-all shadow-2xl relative group"
-                  >
+                  <div className="rounded-2xl p-6 sm:p-8 border border-[#4DB6D6]/20 shadow-lg relative group bg-[#104E6F]">
                     {/* Role & Company */}
                     <div className="mb-4">
                       <div className="flex items-center justify-between mb-2">
-                        <h3 className="text-xl font-bold text-white font-heading group-hover:text-spidey-red transition-colors">{exp.role}</h3>
-                        <span className="text-[10px] font-display text-spidey-blue bg-spidey-blue/10 px-2.5 py-1 rounded-full border border-spidey-blue/20">
+                        <h3 className="text-xl font-bold text-[#E6F6FF] font-heading">{exp.role}</h3>
+                        <span className="text-[10px] font-display text-[#1EFEA0] bg-[#0B2A3D] px-2.5 py-1 rounded-full border border-[#1EFEA0]/30 font-semibold">
                            {exp.period}
                         </span>
                       </div>
-                      <p className="text-spidey-red font-bold text-sm tracking-widest uppercase">{exp.company}</p>
+                      <p className="text-[#4DB6D6] font-bold text-sm tracking-widest uppercase">{exp.company}</p>
                     </div>
 
                     {/* Location */}
-                    <div className="flex items-center gap-2 text-slate-400 text-xs mb-4">
-                      <HiLocationMarker className="text-spidey-blue" />
+                    <div className="flex items-center gap-2 text-[#A9E4F7] text-xs mb-4">
+                      <HiLocationMarker className="text-[#1EFEA0]" />
                       {exp.location}
                     </div>
 
                     {exp.summary && (
-                      <p className="text-xs text-slate-300 italic mb-5 leading-relaxed bg-white/5 p-3 rounded-lg border-l-2 border-spidey-blue">
+                      <p className="text-xs text-[#E6F6FF] italic mb-5 leading-relaxed bg-[#0B2A3D] p-3 rounded-lg border-l-2 border-[#1EFEA0]">
                         {exp.summary}
                       </p>
                     )}
@@ -148,14 +139,14 @@ const Experience = () => {
                     {exp.projects && exp.projects.length > 0 && (
                       <div className="space-y-5 mb-6">
                         {exp.projects.map((proj, pIdx) => (
-                          <div key={pIdx} className="bg-slate-900/40 p-4 rounded-xl border border-white/5">
+                          <div key={pIdx} className="bg-[#0B2A3D] p-4 rounded-xl border border-[#4DB6D6]/20">
                             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                              <h4 className="text-sm font-bold text-slate-100 font-heading">
+                              <h4 className="text-sm font-bold text-[#E6F6FF] font-heading">
                                 {proj.name}
                               </h4>
                               <div className="flex flex-wrap gap-1">
                                 {proj.tech.map((t) => (
-                                  <span key={t} className="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-slate-400 font-mono">
+                                  <span key={t} className="text-[9px] px-1.5 py-0.5 rounded bg-[#104E6F] text-[#A9E4F7] font-mono">
                                     {t}
                                   </span>
                                 ))}
@@ -163,8 +154,8 @@ const Experience = () => {
                             </div>
                             <ul className="space-y-2 mt-2">
                               {proj.points.map((pt, ptIdx) => (
-                                <li key={ptIdx} className="text-xs text-slate-300 flex items-start gap-2.5 leading-relaxed">
-                                  <span className="w-1.5 h-1.5 bg-spidey-red rounded-full mt-1.5 flex-shrink-0 animate-pulse" />
+                                <li key={ptIdx} className="text-xs text-[#A9E4F7] flex items-start gap-2.5 leading-relaxed">
+                                  <span className="w-1.5 h-1.5 bg-[#1EFEA0] rounded-full mt-1.5 flex-shrink-0 blink-dot" />
                                   <span>{pt}</span>
                                 </li>
                               ))}
@@ -175,17 +166,17 @@ const Experience = () => {
                     )}
 
                     {/* Tech used */}
-                    <div className="flex flex-wrap gap-2 border-t border-white/5 pt-4">
+                    <div className="flex flex-wrap gap-2 border-t border-[#0B2A3D]/40 pt-4">
                       {exp.tech.map((t) => (
                         <span
                           key={t}
-                          className="px-2.5 py-1 text-[10px] font-bold text-slate-400 bg-white/5 rounded-full border border-white/5 hover:border-spidey-blue/50 hover:text-spidey-blue transition-all"
+                          className="px-2.5 py-1 text-[10px] font-medium text-[#A9E4F7] bg-[#0B2A3D] rounded-full border border-[#4DB6D6]/20"
                         >
                           {t}
                         </span>
                       ))}
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
 
                 {/* Empty space for alternating layout */}

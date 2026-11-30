@@ -12,9 +12,8 @@ const projects = [
       'A productivity and work management application for organizing tasks, managing projects, tracking daily work, and monitoring productivity.',
     tech: ['React.js', 'FastAPI', 'PostgreSQL', 'Tailwind CSS', 'Framer Motion'],
     icon: <SiReact className="w-10 h-10" />,
-    color: 'from-spidey-blue/40 to-black',
-    accentColor: 'text-spidey-blue',
-    glowColor: 'shadow-spidey-blue/20',
+    color: 'from-[#104E6F] to-[#0B2A3D]',
+    accentColor: 'text-[#1EFEA0]',
     highlights: [
       'Task Management & Project Tracking across workspaces',
       'Daily Work Logs with activity history & time tracking',
@@ -30,9 +29,8 @@ const projects = [
       'A modern full-stack platform to build, execute, and manage API test collections with real-time test execution, response validation, and automated workflow tracking.',
     tech: ['React', 'Tailwind CSS', 'FastAPI', 'Python', 'PostgreSQL'],
     icon: <SiFastapi className="w-10 h-10" />,
-    color: 'from-spidey-blue/40 to-black',
-    accentColor: 'text-spidey-blue',
-    glowColor: 'shadow-spidey-blue/20',
+    color: 'from-[#104E6F] to-[#0B2A3D]',
+    accentColor: 'text-[#4DB6D6]',
     highlights: [
       'Interactive request builder with automated test suite & assertion execution',
       'Environment variable management & real-time response latency analytics',
@@ -48,9 +46,8 @@ const projects = [
       'Role-based payroll and personnel workflow system automating employee records, leaves, salary calculations, and compliance reporting.',
     tech: ['Laravel', 'MySQL', 'AJAX', 'jQuery'],
     icon: <SiLaravel className="w-10 h-10" />,
-    color: 'from-spidey-red/40 to-black',
-    accentColor: 'text-spidey-red',
-    glowColor: 'shadow-spidey-red/20',
+    color: 'from-[#104E6F] to-[#0B2A3D]',
+    accentColor: 'text-[#1EFEA0]',
     highlights: [
       'Automated salary, bonus, and deduction logic cutting manual effort by 60%',
       'Automated payslip generation with email notifications & monthly digests',
@@ -66,9 +63,8 @@ const projects = [
       'Centralized operations hub handling sales orders, product inventories, automated billing, and customer loyalty retention.',
     tech: ['Laravel', 'MySQL', 'AJAX', 'jQuery'],
     icon: <SiLaravel className="w-10 h-10" />,
-    color: 'from-spidey-blue/40 to-black',
-    accentColor: 'text-spidey-blue',
-    glowColor: 'shadow-spidey-blue/20',
+    color: 'from-[#104E6F] to-[#0B2A3D]',
+    accentColor: 'text-[#4DB6D6]',
     highlights: [
       'Centralized order & product workflows reducing admin overhead by 50%',
       'Automated invoice generation & trigger-based email notifications',
@@ -84,9 +80,8 @@ const projects = [
       'Predictive analytics application that forecasts stock price trends using historical market datasets with responsive visualization dashboards.',
     tech: ['React.js', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL'],
     icon: <SiFastapi className="w-10 h-10" />,
-    color: 'from-spidey-red/40 to-black',
-    accentColor: 'text-spidey-red',
-    glowColor: 'shadow-spidey-red/20',
+    color: 'from-[#104E6F] to-[#0B2A3D]',
+    accentColor: 'text-[#1EFEA0]',
     highlights: [
       'Automated data cleaning & pipeline reducing prep effort by 50%',
       'Interactive visual charts for market trajectories and forecast trends',
@@ -102,9 +97,8 @@ const projects = [
       'Model-driven inspection form application with predefined rules, centralized document storage, and structured verification workflows.',
     tech: ['Power Apps', 'SharePoint', 'Dataverse', 'Workflows'],
     icon: <HiDocumentReport className="w-10 h-10" />,
-    color: 'from-spidey-blue/40 to-black',
-    accentColor: 'text-spidey-blue',
-    glowColor: 'shadow-spidey-blue/20',
+    color: 'from-[#104E6F] to-[#0B2A3D]',
+    accentColor: 'text-[#4DB6D6]',
     highlights: [
       'Model-driven inspection forms cutting manual data entry by 50%',
       'Centralized SharePoint integration cutting document retrieval time by 40%',
@@ -120,9 +114,8 @@ const projects = [
       'A responsive web application built with React.js and Tailwind CSS that allows users to search for GitHub usernames and explore public developer profiles and repository statistics using the GitHub REST API.',
     tech: ['React.js', 'Tailwind CSS', 'JavaScript (ES6+)', 'GitHub REST API'],
     icon: <SiGithub className="w-10 h-10" />,
-    color: 'from-spidey-blue/40 to-black',
-    accentColor: 'text-spidey-blue',
-    glowColor: 'shadow-spidey-blue/20',
+    color: 'from-[#104E6F] to-[#0B2A3D]',
+    accentColor: 'text-[#1EFEA0]',
     highlights: [
       'Instant username search fetching real-time public GitHub developer profiles',
       'Displays avatar, bio, follower/following counts, and public repositories',
@@ -138,9 +131,8 @@ const projects = [
       'Real-time cryptocurrency tracking application featuring live data visualizations, active market movements, and portfolio tracking.',
     tech: ['React.js', 'Tailwind CSS', 'REST API', 'Charts'],
     icon: <SiReact className="w-10 h-10" />,
-    color: 'from-spidey-red/40 to-black',
-    accentColor: 'text-spidey-red',
-    glowColor: 'shadow-spidey-red/20',
+    color: 'from-[#104E6F] to-[#0B2A3D]',
+    accentColor: 'text-[#4DB6D6]',
     highlights: [
       'Live crypto ticker feeds with interactive pricing charts',
       'Clean responsive layout with instant search and trending metrics',
@@ -155,9 +147,8 @@ const projects = [
       'Interactive budget tracking application with visual breakdown analytics, category insights, and local data persistence.',
     tech: ['JavaScript', 'Charts', 'Tailwind CSS', 'LocalDB'],
     icon: <SiJavascript className="w-10 h-10" />,
-    color: 'from-spidey-blue/40 to-black',
-    accentColor: 'text-spidey-blue',
-    glowColor: 'shadow-spidey-blue/20',
+    color: 'from-[#104E6F] to-[#0B2A3D]',
+    accentColor: 'text-[#1EFEA0]',
     highlights: [
       'Income/expense categorization and visual budgetary charts',
       'Persistent client state and transaction history analytics',
@@ -168,53 +159,36 @@ const projects = [
 ];
 
 const ProjectCard = ({ project, i, isInView }) => {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [10, -10]));
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-10, 10]));
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    x.set((e.clientX - rect.left) / rect.width - 0.5);
-    y.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
   const hasLinks = Boolean(project.liveUrl || project.githubUrl);
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50 }}
+      initial={{ opacity: 0, y: 40 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, delay: i * 0.15 }}
-      className="group relative"
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => { x.set(0); y.set(0); }}
-      style={{ perspective: 1000 }}
+      transition={{ duration: 0.6, delay: i * 0.12, ease: 'easeOut' }}
+      whileHover={{ y: -8, transition: { duration: 0.25 } }}
+      className="group relative h-full flex flex-col"
     >
-      <motion.div
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        className="glass-card rounded-3xl overflow-hidden border border-white/5 hover:border-spidey-red/30 transition-all duration-500 shadow-2xl h-full flex flex-col"
-      >
+      <div className="rounded-3xl overflow-hidden border border-[#4DB6D6]/20 group-hover:border-[#1EFEA0]/50 bg-[#104E6F] h-full flex flex-col shadow-md group-hover:shadow-xl transition-all duration-300">
         {/* Card Header Area */}
-        <div className={`h-40 bg-gradient-to-br ${project.color} relative overflow-hidden flex items-center justify-center p-6`}>
-           <div className="absolute inset-0 bg-web opacity-20 group-hover:opacity-40 transition-opacity" />
-           <motion.div 
-             style={{ translateZ: 50 }}
-             className={`relative z-10 ${project.accentColor} filter drop-shadow-[0_0_15px_currentColor]`}
-           >
-              {project.icon}
-           </motion.div>
-           
-           {/* Floating Light Effect */}
-           <div className="absolute -inset-2 bg-gradient-to-tr from-transparent via-white/5 to-transparent skew-x-12 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000" />
+        <div className={`h-40 bg-[#0B2A3D] relative overflow-hidden flex items-center justify-center p-6 border-b border-[#4DB6D6]/20 group-hover:border-[#1EFEA0]/30 transition-colors`}>
+          {/* Subtle geometric line pattern inside card header */}
+          <div className="absolute inset-0 bg-web opacity-10 pointer-events-none" />
+          
+          <motion.div
+            whileHover={{ scale: 1.15, rotate: 5 }}
+            transition={{ type: 'spring', stiffness: 300 }}
+            className={`relative z-10 ${project.accentColor} transition-transform duration-300`}
+          >
+            {project.icon}
+          </motion.div>
         </div>
 
         {/* Card Content */}
-        <div className="p-7 flex-1 flex flex-col justify-between" style={{ translateZ: 30 }}>
+        <div className="p-7 flex-1 flex flex-col justify-between">
             <div>
               <div className="mb-3">
-                <h3 className="text-xl font-bold text-white font-heading group-hover:text-spidey-red transition-colors">
+                <h3 className="text-xl font-bold text-[#E6F6FF] font-heading group-hover:text-[#1EFEA0] transition-colors">
                   {project.title}
                 </h3>
                 <p className={`text-[11px] font-display tracking-widest uppercase mt-1 ${project.accentColor}`}>
@@ -222,16 +196,16 @@ const ProjectCard = ({ project, i, isInView }) => {
                 </p>
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-300 mb-4 leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#A9E4F7] mb-4 leading-relaxed">
                 {project.description}
               </p>
 
               {/* Highlights */}
               {project.highlights && project.highlights.length > 0 && (
-                <ul className="space-y-1.5 mb-5 bg-black/20 p-3 rounded-xl border border-white/5">
+                <ul className="space-y-1.5 mb-5 bg-[#0B2A3D] p-3 rounded-xl border border-[#4DB6D6]/15 group-hover:border-[#4DB6D6]/30 transition-colors">
                   {project.highlights.map((hl, hlIdx) => (
-                    <li key={hlIdx} className="text-xs text-slate-400 flex items-start gap-2">
-                      <span className="text-spidey-blue mt-0.5 flex-shrink-0">
+                    <li key={hlIdx} className="text-xs text-[#A9E4F7] flex items-start gap-2">
+                      <span className="text-[#1EFEA0] mt-0.5 flex-shrink-0 blink-dot">
                         <HiCheck className="w-3.5 h-3.5" />
                       </span>
                       <span>{hl}</span>
@@ -243,22 +217,27 @@ const ProjectCard = ({ project, i, isInView }) => {
               {/* Tech Cluster */}
               <div className="flex flex-wrap gap-1.5 mb-6">
                 {project.tech.map((t) => (
-                  <span key={t} className="text-[10px] font-bold text-slate-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-md tracking-tight uppercase group-hover:border-spidey-blue/40 group-hover:text-white transition-colors">
+                  <motion.span
+                    key={t}
+                    whileHover={{ scale: 1.08 }}
+                    transition={{ duration: 0.15 }}
+                    className="text-[10px] font-medium text-[#E6F6FF] bg-[#0B2A3D] border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/40 px-2.5 py-1 rounded-md tracking-tight uppercase transition-colors cursor-default"
+                  >
                     {t}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </div>
 
             {/* Actions: only render valid links */}
             {hasLinks ? (
-              <div className="flex gap-3 pt-3 border-t border-white/5" style={{ translateZ: 40 }}>
+              <div className="flex gap-3 pt-3 border-t border-[#0B2A3D]/40">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 btn-spidey py-2 text-[11px] text-center flex items-center justify-center gap-1.5"
+                    className="flex-1 btn-primary py-2 text-[11px] text-center flex items-center justify-center gap-1.5"
                   >
                     <HiExternalLink className="w-3.5 h-3.5" />
                     LIVE DEMO
@@ -269,7 +248,7 @@ const ProjectCard = ({ project, i, isInView }) => {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 btn-outline-spidey py-2 text-[11px] text-center flex items-center justify-center gap-1.5 border-white/10 text-white hover:border-spidey-blue"
+                    className="flex-1 btn-outline py-2 text-[11px] text-center flex items-center justify-center gap-1.5 border-[#4DB6D6]/40 text-[#4DB6D6]"
                   >
                     <HiCode className="w-3.5 h-3.5" />
                     SOURCE
@@ -277,16 +256,16 @@ const ProjectCard = ({ project, i, isInView }) => {
                 )}
               </div>
             ) : (
-              <div className="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-500">
-                <span className="italic flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-spidey-blue" />
+              <div className="pt-3 border-t border-[#0B2A3D]/40 flex items-center justify-between text-[11px] text-[#A9E4F7]">
+                <span className="italic flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#1EFEA0] blink-dot" />
                   Enterprise / Internal System
                 </span>
-                <span className="font-mono text-[10px] uppercase text-slate-400">Validated</span>
+                <span className="font-mono text-[10px] uppercase text-[#A9E4F7]">Validated</span>
               </div>
             )}
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 };
@@ -296,11 +275,9 @@ const Projects = () => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="projects" className="section-padding relative bg-spidey-dark overflow-hidden" ref={ref}>
-      {/* Background Web pattern corner */}
-      <div className="absolute bottom-0 left-0 w-96 h-96 opacity-10 pointer-events-none">
-        <div className="absolute bottom-[-50px] left-[-50px] w-full h-full border-b border-l border-spidey-red rounded-full" />
-      </div>
+    <section id="projects" className="section-padding relative overflow-hidden" ref={ref}>
+      {/* Background patterns */}
+      <div className="absolute inset-0 bg-web opacity-10 pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}
@@ -310,13 +287,13 @@ const Projects = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-20"
         >
-          <span className="text-sm font-display text-spidey-red uppercase tracking-[0.4em] mb-4 block">
-            System Builds
+          <span className="text-sm font-display text-[#1EFEA0] uppercase tracking-[0.4em] mb-4 block">
+            Portfolio Showcase
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-white">
-            Core <span className="text-spidey-blue">Projects</span>
+          <h2 className="text-4xl md:text-6xl font-bold font-heading text-[#E6F6FF]">
+            Featured <span className="text-[#4DB6D6]">Projects</span>
           </h2>
-          <div className="w-24 h-1 bg-spidey-red mx-auto mt-6 rounded-full shadow-[0_0_10px_#E11D48]" />
+          <div className="w-24 h-1 bg-[#4DB6D6] mx-auto mt-6 rounded-full" />
         </motion.div>
 
         {/* Projects Grid */}

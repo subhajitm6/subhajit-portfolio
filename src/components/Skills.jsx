@@ -4,7 +4,7 @@ import {
   SiJavascript, SiReact, SiLaravel, SiPhp, SiMysql,
   SiTailwindcss, SiGit, SiGithub, SiHtml5, SiPostgresql,
   SiMongodb, SiFastapi, SiPython, SiPostman, SiDocker,
-  SiSupabase, SiVuedotjs
+  SiSupabase, SiVuedotjs, SiN8N
 } from 'react-icons/si';
 import { FaCss3Alt, FaJava } from "react-icons/fa";
 import { HiServer, HiCode, HiDatabase, HiCog, HiCollection, HiCheckCircle } from 'react-icons/hi';
@@ -14,9 +14,8 @@ const skillCategories = [
   {
     title: 'Backend Engineering',
     subtitle: 'APIs & Server Architecture',
-    color: 'text-spidey-red',
-    glowColor: 'bg-spidey-red',
-    icon: <HiServer className="w-5 h-5 text-spidey-red" />,
+    color: 'text-[#1EFEA0]',
+    icon: <HiServer className="w-5 h-5 text-[#1EFEA0]" />,
     skills: [
       { name: 'PHP', icon: <SiPhp /> },
       { name: 'Laravel', icon: <SiLaravel /> },
@@ -28,9 +27,8 @@ const skillCategories = [
   {
     title: 'Frontend Development',
     subtitle: 'User Interfaces & Client State',
-    color: 'text-spidey-blue',
-    glowColor: 'bg-spidey-blue',
-    icon: <HiCode className="w-5 h-5 text-spidey-blue" />,
+    color: 'text-[#4DB6D6]',
+    icon: <HiCode className="w-5 h-5 text-[#4DB6D6]" />,
     skills: [
       { name: 'JavaScript (ES6+)', icon: <SiJavascript /> },
       { name: 'React.js', icon: <SiReact /> },
@@ -43,9 +41,8 @@ const skillCategories = [
   {
     title: 'Databases & Storage',
     subtitle: 'Data Modeling & Query Optimization',
-    color: 'text-spidey-red',
-    glowColor: 'bg-spidey-red',
-    icon: <HiDatabase className="w-5 h-5 text-spidey-red" />,
+    color: 'text-[#1EFEA0]',
+    icon: <HiDatabase className="w-5 h-5 text-[#1EFEA0]" />,
     skills: [
       { name: 'MySQL', icon: <SiMysql /> },
       { name: 'PostgreSQL', icon: <SiPostgresql /> },
@@ -55,9 +52,8 @@ const skillCategories = [
   {
     title: 'API Testing & Platforms',
     subtitle: 'Testing, Version Control & DevOps',
-    color: 'text-spidey-blue',
-    glowColor: 'bg-spidey-blue',
-    icon: <HiCog className="w-5 h-5 text-spidey-blue" />,
+    color: 'text-[#4DB6D6]',
+    icon: <HiCog className="w-5 h-5 text-[#4DB6D6]" />,
     skills: [
       { name: 'Swagger / OpenAPI', icon: <VscFileCode /> },
       { name: 'Postman', icon: <SiPostman /> },
@@ -71,10 +67,10 @@ const skillCategories = [
   {
     title: 'Additional Technologies',
     subtitle: 'Specialized Enterprise & App Tools',
-    color: 'text-spidey-red',
-    glowColor: 'bg-spidey-red',
-    icon: <HiCollection className="w-5 h-5 text-spidey-red" />,
+    color: 'text-[#1EFEA0]',
+    icon: <HiCollection className="w-5 h-5 text-[#1EFEA0]" />,
     skills: [
+      { name: 'n8n', icon: <SiN8N /> },
       { name: 'Java', icon: <FaJava /> },
       { name: 'Vue.js', icon: <SiVuedotjs /> },
       { name: 'Microsoft Power Apps', icon: <HiCog /> },
@@ -84,9 +80,8 @@ const skillCategories = [
   {
     title: 'Core Software Concepts',
     subtitle: 'Architecture, Security & Methodologies',
-    color: 'text-spidey-blue',
-    glowColor: 'bg-spidey-blue',
-    icon: <HiCheckCircle className="w-5 h-5 text-spidey-blue" />,
+    color: 'text-[#4DB6D6]',
+    icon: <HiCheckCircle className="w-5 h-5 text-[#4DB6D6]" />,
     skills: [
       { name: 'System Design' },
       { name: 'Object-Oriented Programming (OOP)' },
@@ -104,11 +99,9 @@ const Skills = () => {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   return (
-    <section id="skills" className="section-padding relative bg-spidey-black overflow-hidden" ref={ref}>
-      {/* Background Web pattern corner */}
-      <div className="absolute top-0 left-0 w-64 h-64 opacity-10 pointer-events-none">
-        <div className="absolute top-[-20px] left-[-20px] w-full h-full border-t border-l border-spidey-blue rounded-tl-[100px]" />
-      </div>
+    <section id="skills" className="section-padding relative overflow-hidden" ref={ref}>
+      {/* Background patterns */}
+      <div className="absolute inset-0 bg-web opacity-10 pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}
@@ -118,13 +111,13 @@ const Skills = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="text-sm font-display text-spidey-blue uppercase tracking-[0.4em] mb-4 block">
-            Capabilities Arsenal
+          <span className="text-sm font-display text-[#4DB6D6] uppercase tracking-[0.4em] mb-4 block">
+            Technical Stack
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-white">
-            Core <span className="text-spidey-red">Architecture</span>
+          <h2 className="text-4xl md:text-6xl font-bold font-heading text-[#E6F6FF]">
+            Core <span className="text-[#1EFEA0]">Architecture</span>
           </h2>
-          <div className="w-24 h-1 bg-spidey-blue mx-auto mt-6 rounded-full shadow-[0_0_10px_#1D4ED8]" />
+          <div className="w-24 h-1 bg-[#4DB6D6] mx-auto mt-6 rounded-full" />
         </motion.div>
 
         {/* Skills Grid */}
@@ -132,26 +125,23 @@ const Skills = () => {
           {skillCategories.map((category, catIdx) => (
             <motion.div
               key={category.title}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: catIdx * 0.1 }}
-              whileHover={{ y: -6 }}
-              className="glass-card rounded-2xl p-6 sm:p-7 border border-white/5 hover:border-spidey-blue/30 relative overflow-hidden group shadow-2xl flex flex-col justify-between"
+              transition={{ duration: 0.5, delay: catIdx * 0.08 }}
+              whileHover={{ y: -6, transition: { duration: 0.25 } }}
+              className="rounded-2xl p-6 sm:p-7 border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/50 bg-[#104E6F] flex flex-col justify-between transition-colors duration-300 group shadow-md"
             >
-              {/* Background Accent */}
-              <div className={`absolute top-0 right-0 w-28 h-28 opacity-10 rounded-full blur-2xl ${category.glowColor}`} />
-              
               <div>
-                <div className="flex items-start justify-between mb-6 border-b border-white/5 pb-4">
+                <div className="flex items-start justify-between mb-6 border-b border-[#0B2A3D]/40 pb-4">
                   <div>
-                    <h3 className={`text-xl font-bold font-heading ${category.color}`}>
+                    <h3 className={`text-xl font-bold font-heading ${category.color} group-hover:text-[#E6F6FF] transition-colors`}>
                       {category.title}
                     </h3>
-                    <p className="text-[11px] text-slate-400 uppercase tracking-wider mt-1">
+                    <p className="text-[11px] text-[#A9E4F7] uppercase tracking-wider mt-1">
                       {category.subtitle}
                     </p>
                   </div>
-                  <div className="h-9 w-9 border border-white/10 rounded-lg flex items-center justify-center bg-white/5 shadow-inner">
+                  <div className="h-9 w-9 border border-[#4DB6D6]/30 group-hover:border-[#1EFEA0]/50 rounded-lg flex items-center justify-center bg-[#0B2A3D] transition-colors">
                     {category.icon}
                   </div>
                 </div>
@@ -161,14 +151,12 @@ const Skills = () => {
                   {category.skills.map((skill, skillIdx) => (
                     <motion.div
                       key={skill.name}
-                      initial={{ opacity: 0, scale: 0.9 }}
-                      animate={isInView ? { opacity: 1, scale: 1 } : {}}
-                      transition={{ duration: 0.3, delay: catIdx * 0.1 + skillIdx * 0.05 }}
                       whileHover={{ scale: 1.05 }}
-                      className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 hover:border-spidey-blue/40 text-slate-200 hover:text-white transition-all shadow-sm group/badge cursor-default"
+                      transition={{ duration: 0.15 }}
+                      className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0B2A3D] border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/50 text-[#E6F6FF] cursor-default transition-colors"
                     >
                       {skill.icon && (
-                        <span className={`${category.color} text-sm transition-transform group-hover/badge:scale-110`}>
+                        <span className={`${category.color} text-sm`}>
                           {skill.icon}
                         </span>
                       )}

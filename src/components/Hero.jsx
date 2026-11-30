@@ -8,10 +8,18 @@ import profilePic3 from '../assets/profile3.jpg';
 import profilePic4 from '../assets/profile4.jpg';
 import profilePic5 from '../assets/profile5.jpg';
 import profilePic6 from '../assets/profile6.jpg';
+import collegePic from '../assets/college.jpg';
+import freshersPic from '../assets/college-freshers.jpg';
+import campusPic from '../assets/college-campus.jpg';
+import holiPic from '../assets/festival-holi.jpg';
 import ProfileGallery from './ui/ProfileGallery';
 
 const profileImages = [
   { src: profilePic2, alt: 'Subhajit Manna - Portrait' },
+  { src: holiPic, alt: 'Subhajit Manna - Festival of Colors' },
+  { src: campusPic, alt: 'Subhajit Manna - Campus Life' },
+  { src: freshersPic, alt: 'Subhajit Manna - College Refreshers' },
+  { src: collegePic, alt: 'Subhajit Manna - College Life' },
   { src: profilePic6, alt: 'Subhajit Manna - Traditional Kurta' },
   { src: profilePic5, alt: 'Subhajit Manna - Retro Style' },
   { src: profilePic4, alt: 'Subhajit Manna - Studio Suit' },

@@ -130,14 +130,14 @@ const Contact = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="text-sm font-display text-[#1EFEA0] uppercase tracking-[0.4em] mb-4 block">
+          <span className="inline-block text-xs font-display text-theme-5 bg-theme-2 border border-theme-3 px-4 py-1.5 rounded-full uppercase tracking-[0.35em] mb-4">
             Get In Touch
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-[#E6F6FF]">
-            Contact <span className="text-[#4DB6D6]">Me</span>
+          <h2 className="text-4xl md:text-6xl font-bold font-heading text-theme-6">
+            Contact <span className="text-theme-4">Me</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-[#1EFEA0] to-[#4DB6D6] mx-auto mt-6 rounded-full" />
-          <p className="text-[#A9E4F7] mt-6 max-w-lg mx-auto text-sm italic opacity-90">
+          <div className="w-24 h-1 section-divider mx-auto mt-6 rounded-full" />
+          <p className="text-theme-5 mt-6 max-w-lg mx-auto text-sm italic">
             Feel free to reach out for collaboration, opportunities, or inquiries.
           </p>
         </motion.div>
@@ -150,50 +150,50 @@ const Contact = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="lg:col-span-3"
           >
-            <form onSubmit={handleSubmit} className="rounded-3xl p-8 sm:p-10 space-y-6 border border-[#4DB6D6]/20 bg-[#104E6F]/60 relative overflow-hidden group">
+            <form onSubmit={handleSubmit} className="rounded-3xl p-8 sm:p-10 space-y-6 border border-theme-3 bg-theme-2 relative overflow-hidden group shadow-xl">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-[#A9E4F7] uppercase tracking-widest ml-1">Your Name</label>
+                  <label className="text-xs font-bold text-theme-5 uppercase tracking-widest ml-1">Your Name</label>
                   <input
                     type="text"
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Full Name"
-                    className={`w-full px-5 py-4 rounded-xl bg-[#0B2A3D] border ${errors.name ? 'border-[#1EFEA0]' : 'border-[#4DB6D6]/20'} text-[#E6F6FF] placeholder-[#A9E4F7]/40 focus:border-[#1EFEA0] focus:outline-none transition-all text-sm`}
+                    className={`w-full px-5 py-4 rounded-xl bg-theme-1 border ${errors.name ? 'border-signature' : 'border-theme-3'} text-theme-6 placeholder-theme-5/55 hover:border-theme-5 focus:border-signature focus:outline-none transition-all text-sm`}
                   />
-                  {errors.name && <p className="text-[#1EFEA0] text-[10px] uppercase tracking-wider ml-1">{errors.name}</p>}
+                  {errors.name && <p className="text-signature text-[10px] uppercase tracking-wider ml-1">{errors.name}</p>}
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-bold text-[#A9E4F7] uppercase tracking-widest ml-1">Email Address</label>
+                  <label className="text-xs font-bold text-theme-5 uppercase tracking-widest ml-1">Email Address</label>
                   <input
                     type="email"
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="your.email@example.com"
-                    className={`w-full px-5 py-4 rounded-xl bg-[#0B2A3D] border ${errors.email ? 'border-[#1EFEA0]' : 'border-[#4DB6D6]/20'} text-[#E6F6FF] placeholder-[#A9E4F7]/40 focus:border-[#1EFEA0] focus:outline-none transition-all text-sm`}
+                    className={`w-full px-5 py-4 rounded-xl bg-theme-1 border ${errors.email ? 'border-signature' : 'border-theme-3'} text-theme-6 placeholder-theme-5/55 hover:border-theme-5 focus:border-signature focus:outline-none transition-all text-sm`}
                   />
-                  {errors.email && <p className="text-[#1EFEA0] text-[10px] uppercase tracking-wider ml-1">{errors.email}</p>}
+                  {errors.email && <p className="text-signature text-[10px] uppercase tracking-wider ml-1">{errors.email}</p>}
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-xs font-bold text-[#A9E4F7] uppercase tracking-widest ml-1">Message</label>
+                <label className="text-xs font-bold text-theme-5 uppercase tracking-widest ml-1">Message</label>
                 <textarea
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   rows={5}
                   placeholder="Your message goes here..."
-                  className={`w-full px-5 py-4 rounded-xl bg-[#0B2A3D] border ${errors.message ? 'border-[#1EFEA0]' : 'border-[#4DB6D6]/20'} text-[#E6F6FF] placeholder-[#A9E4F7]/40 focus:border-[#1EFEA0] focus:outline-none transition-all text-sm resize-none`}
+                  className={`w-full px-5 py-4 rounded-xl bg-theme-1 border ${errors.message ? 'border-signature' : 'border-theme-3'} text-theme-6 placeholder-theme-5/55 hover:border-theme-5 focus:border-signature focus:outline-none transition-all text-sm resize-none`}
                 />
-                {errors.message && <p className="text-[#1EFEA0] text-[10px] uppercase tracking-wider ml-1">{errors.message}</p>}
+                {errors.message && <p className="text-signature text-[10px] uppercase tracking-wider ml-1">{errors.message}</p>}
               </div>
 
               {status.message && (
-                <div className={`text-center py-2 px-4 rounded-lg text-sm font-medium ${status.type === 'success' ? 'bg-[#1EFEA0]/15 text-[#1EFEA0] border border-[#1EFEA0]/30' :
-                  status.type === 'error' ? 'bg-[#104E6F] text-[#4DB6D6] border border-[#4DB6D6]' :
-                    'bg-[#4DB6D6]/15 text-[#4DB6D6] border border-[#4DB6D6]/30'
+                <div className={`text-center py-2.5 px-4 rounded-xl text-sm font-medium ${status.type === 'success' ? 'bg-theme-1 text-signature border border-signature' :
+                  status.type === 'error' ? 'bg-theme-1 text-theme-5 border border-theme-4' :
+                    'bg-theme-3/35 text-theme-5 border border-theme-3'
                   }`}>
                   {status.message}
                 </div>
@@ -204,7 +204,7 @@ const Contact = () => {
                 disabled={isSubmitting}
                 whileHover={!isSubmitting ? { scale: 1.01 } : {}}
                 whileTap={!isSubmitting ? { scale: 0.98 } : {}}
-                className={`w-full py-4 rounded-xl text-sm font-bold uppercase tracking-wider transition-all bg-[#1EFEA0] text-[#0B2A3D] hover:bg-[#4DB6D6] ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
+                className={`btn-signature w-full py-4 rounded-xl text-sm font-bold uppercase tracking-wider ${isSubmitting ? 'opacity-70 cursor-not-allowed' : ''}`}
               >
                 {isSubmitting ? 'Sending...' : 'Send Message'}
               </motion.button>
@@ -228,14 +228,14 @@ const Contact = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.6 + i * 0.1 }}
                 whileHover={{ scale: 1.02, x: 6 }}
-                className="rounded-2xl p-6 flex items-center gap-5 group border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/50 transition-all duration-300 bg-[#104E6F]/60"
+                className="rounded-2xl p-6 flex items-center gap-5 group border border-theme-3 hover:border-signature/75 transition-all duration-300 bg-theme-2 shadow-md"
               >
-                <div className="p-4 rounded-xl bg-[#0B2A3D] text-[#1EFEA0] group-hover:bg-[#1EFEA0] group-hover:text-[#0B2A3D] transition-all border border-[#4DB6D6]/20">
+                <div className="p-4 rounded-xl bg-theme-3/35 text-theme-5 group-hover:bg-signature group-hover:text-theme-1 group-hover:border-signature transition-all border border-theme-3">
                   {info.icon}
                 </div>
                 <div>
-                  <p className="text-[10px] text-[#A9E4F7] uppercase tracking-[0.2em] font-bold">{info.label}</p>
-                  <p className="text-sm text-[#E6F6FF] font-medium mt-1 truncate">{info.value}</p>
+                  <p className="text-[10px] text-theme-4 uppercase tracking-[0.2em] font-bold">{info.label}</p>
+                  <p className="text-sm text-theme-6 group-hover:text-signature font-medium mt-1 truncate transition-colors">{info.value}</p>
                 </div>
               </motion.a>
             ))}
@@ -245,14 +245,14 @@ const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.9 }}
-              className="rounded-2xl p-6 flex items-center gap-5 border border-[#4DB6D6]/20 bg-[#104E6F]/60"
+              className="rounded-2xl p-6 flex items-center gap-5 border border-theme-3 bg-theme-2 shadow-md"
             >
-              <div className="p-4 rounded-xl bg-[#0B2A3D] text-[#1EFEA0] border border-[#4DB6D6]/20">
+              <div className="p-4 rounded-xl bg-theme-3/35 text-theme-4 border border-theme-3">
                 <HiLocationMarker className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[10px] text-[#A9E4F7] uppercase tracking-[0.2em] font-bold">Location</p>
-                <p className="text-sm text-[#E6F6FF] font-medium mt-1">India</p>
+                <p className="text-[10px] text-theme-4 uppercase tracking-[0.2em] font-bold">Location</p>
+                <p className="text-sm text-theme-6 font-medium mt-1">India</p>
               </div>
             </motion.div>
           </motion.div>

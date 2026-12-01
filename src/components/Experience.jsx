@@ -77,19 +77,19 @@ const Experience = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-20"
         >
-          <span className="text-sm font-display text-[#1EFEA0] uppercase tracking-[0.4em] mb-4 block">
+          <span className="inline-block text-xs font-display text-theme-5 bg-theme-2 border border-theme-3 px-4 py-1.5 rounded-full uppercase tracking-[0.35em] mb-4">
             Career History
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-[#E6F6FF]">
-            Professional <span className="text-[#4DB6D6]">Journey</span>
+          <h2 className="text-4xl md:text-6xl font-bold font-heading text-theme-6">
+            Professional <span className="text-theme-4">Journey</span>
           </h2>
-          <div className="w-24 h-1 bg-[#4DB6D6] mx-auto mt-6 rounded-full" />
+          <div className="w-24 h-1 section-divider mx-auto mt-6 rounded-full" />
         </motion.div>
 
         {/* Timeline container */}
         <div className="relative">
           {/* Central Line */}
-          <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-[2px] md:-translate-x-[1px] bg-[#4DB6D6]/40" />
+          <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-[2px] md:-translate-x-[1px] bg-gradient-to-b from-theme-3 via-theme-4 to-theme-3" />
 
           <div className="space-y-16">
             {experiences.map((exp, i) => (
@@ -104,33 +104,36 @@ const Experience = () => {
               >
                 {/* Timeline Node */}
                 <div className="absolute left-[20px] md:left-1/2 top-0 -translate-x-1/2 flex items-center justify-center z-20">
-                  <div className="w-10 h-10 rounded-full border-2 border-[#1EFEA0] bg-[#0B2A3D] flex items-center justify-center p-2 shadow-sm">
-                    <HiBriefcase className="text-[#4DB6D6] w-full h-full" />
+                  <div className="w-10 h-10 rounded-full border-2 border-signature bg-theme-1 flex items-center justify-center p-2 shadow-sm">
+                    <HiBriefcase className="text-signature w-full h-full" />
                   </div>
                 </div>
 
                 {/* Content Card */}
                 <div className={`w-full md:w-[45%] ml-12 md:ml-0 mt-2 md:mt-0`}>
-                  <div className="rounded-2xl p-6 sm:p-8 border border-[#4DB6D6]/20 shadow-lg relative group bg-[#104E6F]">
+                  <div className="rounded-2xl p-6 sm:p-8 border border-theme-3 hover:border-signature/75 shadow-lg relative group bg-theme-2 transition-colors duration-300">
                     {/* Role & Company */}
                     <div className="mb-4">
-                      <div className="flex items-center justify-between mb-2">
-                        <h3 className="text-xl font-bold text-[#E6F6FF] font-heading">{exp.role}</h3>
-                        <span className="text-[10px] font-display text-[#1EFEA0] bg-[#0B2A3D] px-2.5 py-1 rounded-full border border-[#1EFEA0]/30 font-semibold">
+                      <div className="flex items-center justify-between gap-2 mb-2">
+                        <h3 className="text-xl font-bold text-theme-6 group-hover:text-theme-5 font-heading transition-colors">{exp.role}</h3>
+                        <span
+                          className="text-[10px] font-display px-2.5 py-1 rounded-full border font-semibold whitespace-nowrap text-signature bg-theme-1 border-signature/60"
+                          style={{ color: 'var(--signature-accent, #1EFFA2)' }}
+                        >
                            {exp.period}
                         </span>
                       </div>
-                      <p className="text-[#4DB6D6] font-bold text-sm tracking-widest uppercase">{exp.company}</p>
+                      <p className="text-theme-4 font-bold text-sm tracking-widest uppercase">{exp.company}</p>
                     </div>
 
                     {/* Location */}
-                    <div className="flex items-center gap-2 text-[#A9E4F7] text-xs mb-4">
-                      <HiLocationMarker className="text-[#1EFEA0]" />
+                    <div className="flex items-center gap-2 text-theme-5 text-xs mb-4">
+                      <HiLocationMarker className="text-signature" />
                       {exp.location}
                     </div>
 
                     {exp.summary && (
-                      <p className="text-xs text-[#E6F6FF] italic mb-5 leading-relaxed bg-[#0B2A3D] p-3 rounded-lg border-l-2 border-[#1EFEA0]">
+                      <p className="text-xs text-theme-6/95 italic mb-5 leading-relaxed bg-theme-1 p-3.5 rounded-xl border border-theme-3/70 border-l-4 border-l-signature">
                         {exp.summary}
                       </p>
                     )}
@@ -139,14 +142,14 @@ const Experience = () => {
                     {exp.projects && exp.projects.length > 0 && (
                       <div className="space-y-5 mb-6">
                         {exp.projects.map((proj, pIdx) => (
-                          <div key={pIdx} className="bg-[#0B2A3D] p-4 rounded-xl border border-[#4DB6D6]/20">
+                          <div key={pIdx} className="bg-theme-1 p-4 rounded-xl border border-theme-3/80 hover:border-theme-4/70 transition-colors">
                             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                              <h4 className="text-sm font-bold text-[#E6F6FF] font-heading">
+                              <h4 className="text-sm font-bold text-theme-6 font-heading">
                                 {proj.name}
                               </h4>
                               <div className="flex flex-wrap gap-1">
                                 {proj.tech.map((t) => (
-                                  <span key={t} className="text-[9px] px-1.5 py-0.5 rounded bg-[#104E6F] text-[#A9E4F7] font-mono">
+                                  <span key={t} className="text-[9px] px-2 py-0.5 rounded bg-theme-3/45 border border-theme-3 text-theme-5 font-mono">
                                     {t}
                                   </span>
                                 ))}
@@ -154,8 +157,11 @@ const Experience = () => {
                             </div>
                             <ul className="space-y-2 mt-2">
                               {proj.points.map((pt, ptIdx) => (
-                                <li key={ptIdx} className="text-xs text-[#A9E4F7] flex items-start gap-2.5 leading-relaxed">
-                                  <span className="w-1.5 h-1.5 bg-[#1EFEA0] rounded-full mt-1.5 flex-shrink-0 blink-dot" />
+                                <li key={ptIdx} className="text-xs text-theme-5 flex items-start gap-2.5 leading-relaxed">
+                                  <span
+                                    className="w-2 h-2 rounded-full mt-1.5 flex-shrink-0 blink-dot bg-signature"
+                                    style={{ backgroundColor: 'var(--signature-accent, #1EFFA2)' }}
+                                  />
                                   <span>{pt}</span>
                                 </li>
                               ))}
@@ -166,11 +172,15 @@ const Experience = () => {
                     )}
 
                     {/* Tech used */}
-                    <div className="flex flex-wrap gap-2 border-t border-[#0B2A3D]/40 pt-4">
-                      {exp.tech.map((t) => (
+                    <div className="flex flex-wrap gap-2 border-t border-theme-3/50 pt-4">
+                      {exp.tech.map((t, tIdx) => (
                         <span
                           key={t}
-                          className="px-2.5 py-1 text-[10px] font-medium text-[#A9E4F7] bg-[#0B2A3D] rounded-full border border-[#4DB6D6]/20"
+                          className={`px-2.5 py-1 text-[10px] font-medium rounded-full border transition-colors ${
+                            tIdx % 2 === 0
+                              ? 'bg-theme-1 border-theme-3 text-theme-5 hover:bg-theme-3/50 hover:text-theme-6 hover:border-theme-4'
+                              : 'bg-theme-3/35 border-theme-3 text-theme-6 hover:bg-theme-4 hover:text-theme-on-accent hover:border-theme-4'
+                          }`}
                         >
                           {t}
                         </span>

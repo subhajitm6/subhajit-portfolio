@@ -4,19 +4,30 @@ import { motion, useSpring, useMotionValue } from 'framer-motion';
 const CustomCursor = () => {
   const [isHovering, setIsHovering] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
-  
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  const [isDesktopPointer, setIsDesktopPointer] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)').matches;
+  });
 
-  // Smooth movement springs
-  const springX = useSpring(mouseX, { stiffness: 450, damping: 28 });
-  const springY = useSpring(mouseY, { stiffness: 450, damping: 28 });
-  
-  // Trailing point springs
-  const trailX = useSpring(mouseX, { stiffness: 180, damping: 22 });
-  const trailY = useSpring(mouseY, { stiffness: 180, damping: 22 });
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
+
+  // Smooth, responsive cursor spring
+  const springX = useSpring(mouseX, { stiffness: 520, damping: 32 });
+  const springY = useSpring(mouseY, { stiffness: 520, damping: 32 });
 
   useEffect(() => {
+    if (!window.matchMedia) return;
+    const mediaQuery = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
+    const updateMatch = (e) => setIsDesktopPointer(e.matches);
+
+    mediaQuery.addEventListener('change', updateMatch);
+    return () => mediaQuery.removeEventListener('change', updateMatch);
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktopPointer) return;
+
     const handleMouseMove = (e) => {
       if (!isVisible) setIsVisible(true);
       mouseX.set(e.clientX);
@@ -25,12 +36,9 @@ const CustomCursor = () => {
 
     const handleMouseOver = (e) => {
       const target = e.target;
+      if (!target || typeof target.closest !== 'function') return;
       if (
-        target.tagName === 'A' ||
-        target.tagName === 'BUTTON' ||
-        target.closest('button') ||
-        target.closest('a') ||
-        target.classList.contains('cursor-pointer')
+        target.closest('a, button, input, textarea, select, [role="button"], [role="option"], .cursor-pointer')
       ) {
         setIsHovering(true);
       } else {
@@ -52,22 +60,32 @@ const CustomCursor = () => {
       document.removeEventListener('mouseleave', handleMouseLeave);
       document.removeEventListener('mouseenter', handleMouseEnter);
     };
-  }, [mouseX, mouseY, isVisible]);
+  }, [isDesktopPointer, mouseX, mouseY, isVisible]);
 
-  if (!isVisible) return null;
+  if (!isDesktopPointer || !isVisible) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[9999] hidden md:block">
-      {/* Subtle Precision Ring */}
+    <div className="fixed inset-0 pointer-events-none z-[9999] hidden md:block" aria-hidden="true">
+      {/* Subtle outer ring + #1EFFA2 signature cursor dot (no glow or trail) */}
       <motion.div
-        style={{ 
-          x: springX, 
+        style={{
+          x: springX,
           y: springY,
-          scale: isHovering ? 1.4 : 1,
         }}
-        className="absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full border border-[#4DB6D6] flex items-center justify-center transition-transform"
+        animate={{
+          scale: isHovering ? 1.35 : 1,
+        }}
+        transition={{ duration: 0.15 }}
+        className={`absolute -translate-x-1/2 -translate-y-1/2 w-5 h-5 rounded-full border flex items-center justify-center transition-colors duration-150 ${
+          isHovering ? 'border-signature bg-signature/10' : 'border-signature/55 bg-transparent'
+        }`}
       >
-        <div className="w-1 h-1 rounded-full bg-[#1EFEA0]" />
+        <div
+          className={`rounded-full bg-signature transition-all duration-150 ${
+            isHovering ? 'w-1 h-1' : 'w-1.5 h-1.5'
+          }`}
+          style={{ backgroundColor: 'var(--signature-accent, #1EFFA2)' }}
+        />
       </motion.div>
     </div>
   );

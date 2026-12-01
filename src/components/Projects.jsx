@@ -12,8 +12,8 @@ const projects = [
       'A productivity and work management application for organizing tasks, managing projects, tracking daily work, and monitoring productivity.',
     tech: ['React.js', 'FastAPI', 'PostgreSQL', 'Tailwind CSS', 'Framer Motion'],
     icon: <SiReact className="w-10 h-10" />,
-    color: 'from-[#104E6F] to-[#0B2A3D]',
-    accentColor: 'text-[#1EFEA0]',
+    color: 'from-theme-2 to-theme-1',
+    accentColor: 'text-theme-4',
     highlights: [
       'Task Management & Project Tracking across workspaces',
       'Daily Work Logs with activity history & time tracking',
@@ -29,8 +29,8 @@ const projects = [
       'A modern full-stack platform to build, execute, and manage API test collections with real-time test execution, response validation, and automated workflow tracking.',
     tech: ['React', 'Tailwind CSS', 'FastAPI', 'Python', 'PostgreSQL'],
     icon: <SiFastapi className="w-10 h-10" />,
-    color: 'from-[#104E6F] to-[#0B2A3D]',
-    accentColor: 'text-[#4DB6D6]',
+    color: 'from-theme-2 to-theme-1',
+    accentColor: 'text-theme-5',
     highlights: [
       'Interactive request builder with automated test suite & assertion execution',
       'Environment variable management & real-time response latency analytics',
@@ -46,8 +46,8 @@ const projects = [
       'Role-based payroll and personnel workflow system automating employee records, leaves, salary calculations, and compliance reporting.',
     tech: ['Laravel', 'MySQL', 'AJAX', 'jQuery'],
     icon: <SiLaravel className="w-10 h-10" />,
-    color: 'from-[#104E6F] to-[#0B2A3D]',
-    accentColor: 'text-[#1EFEA0]',
+    color: 'from-theme-2 to-theme-1',
+    accentColor: 'text-theme-4',
     highlights: [
       'Automated salary, bonus, and deduction logic cutting manual effort by 60%',
       'Automated payslip generation with email notifications & monthly digests',
@@ -63,8 +63,8 @@ const projects = [
       'Centralized operations hub handling sales orders, product inventories, automated billing, and customer loyalty retention.',
     tech: ['Laravel', 'MySQL', 'AJAX', 'jQuery'],
     icon: <SiLaravel className="w-10 h-10" />,
-    color: 'from-[#104E6F] to-[#0B2A3D]',
-    accentColor: 'text-[#4DB6D6]',
+    color: 'from-theme-2 to-theme-1',
+    accentColor: 'text-theme-5',
     highlights: [
       'Centralized order & product workflows reducing admin overhead by 50%',
       'Automated invoice generation & trigger-based email notifications',
@@ -80,8 +80,8 @@ const projects = [
       'Predictive analytics application that forecasts stock price trends using historical market datasets with responsive visualization dashboards.',
     tech: ['React.js', 'Tailwind CSS', 'Python', 'FastAPI', 'PostgreSQL'],
     icon: <SiFastapi className="w-10 h-10" />,
-    color: 'from-[#104E6F] to-[#0B2A3D]',
-    accentColor: 'text-[#1EFEA0]',
+    color: 'from-theme-2 to-theme-1',
+    accentColor: 'text-theme-4',
     highlights: [
       'Automated data cleaning & pipeline reducing prep effort by 50%',
       'Interactive visual charts for market trajectories and forecast trends',
@@ -97,8 +97,8 @@ const projects = [
       'Model-driven inspection form application with predefined rules, centralized document storage, and structured verification workflows.',
     tech: ['Power Apps', 'SharePoint', 'Dataverse', 'Workflows'],
     icon: <HiDocumentReport className="w-10 h-10" />,
-    color: 'from-[#104E6F] to-[#0B2A3D]',
-    accentColor: 'text-[#4DB6D6]',
+    color: 'from-theme-2 to-theme-1',
+    accentColor: 'text-theme-5',
     highlights: [
       'Model-driven inspection forms cutting manual data entry by 50%',
       'Centralized SharePoint integration cutting document retrieval time by 40%',
@@ -114,8 +114,8 @@ const projects = [
       'A responsive web application built with React.js and Tailwind CSS that allows users to search for GitHub usernames and explore public developer profiles and repository statistics using the GitHub REST API.',
     tech: ['React.js', 'Tailwind CSS', 'JavaScript (ES6+)', 'GitHub REST API'],
     icon: <SiGithub className="w-10 h-10" />,
-    color: 'from-[#104E6F] to-[#0B2A3D]',
-    accentColor: 'text-[#1EFEA0]',
+    color: 'from-theme-2 to-theme-1',
+    accentColor: 'text-theme-4',
     highlights: [
       'Instant username search fetching real-time public GitHub developer profiles',
       'Displays avatar, bio, follower/following counts, and public repositories',
@@ -131,8 +131,8 @@ const projects = [
       'Real-time cryptocurrency tracking application featuring live data visualizations, active market movements, and portfolio tracking.',
     tech: ['React.js', 'Tailwind CSS', 'REST API', 'Charts'],
     icon: <SiReact className="w-10 h-10" />,
-    color: 'from-[#104E6F] to-[#0B2A3D]',
-    accentColor: 'text-[#4DB6D6]',
+    color: 'from-theme-2 to-theme-1',
+    accentColor: 'text-theme-5',
     highlights: [
       'Live crypto ticker feeds with interactive pricing charts',
       'Clean responsive layout with instant search and trending metrics',
@@ -147,8 +147,8 @@ const projects = [
       'Interactive budget tracking application with visual breakdown analytics, category insights, and local data persistence.',
     tech: ['JavaScript', 'Charts', 'Tailwind CSS', 'LocalDB'],
     icon: <SiJavascript className="w-10 h-10" />,
-    color: 'from-[#104E6F] to-[#0B2A3D]',
-    accentColor: 'text-[#1EFEA0]',
+    color: 'from-theme-2 to-theme-1',
+    accentColor: 'text-theme-4',
     highlights: [
       'Income/expense categorization and visual budgetary charts',
       'Persistent client state and transaction history analytics',
@@ -169,16 +169,16 @@ const ProjectCard = ({ project, i, isInView }) => {
       whileHover={{ y: -8, transition: { duration: 0.25 } }}
       className="group relative h-full flex flex-col"
     >
-      <div className="rounded-3xl overflow-hidden border border-[#4DB6D6]/20 group-hover:border-[#1EFEA0]/50 bg-[#104E6F] h-full flex flex-col shadow-md group-hover:shadow-xl transition-all duration-300">
+      <div className="rounded-3xl overflow-hidden border border-theme-3 group-hover:border-signature/75 bg-theme-2 h-full flex flex-col shadow-md group-hover:shadow-xl transition-all duration-300">
         {/* Card Header Area */}
-        <div className={`h-40 bg-[#0B2A3D] relative overflow-hidden flex items-center justify-center p-6 border-b border-[#4DB6D6]/20 group-hover:border-[#1EFEA0]/30 transition-colors`}>
+        <div className="h-40 bg-gradient-to-br from-theme-1 via-theme-1 to-theme-2 relative overflow-hidden flex items-center justify-center p-6 border-b border-theme-3 group-hover:border-signature/60 transition-colors">
           {/* Subtle geometric line pattern inside card header */}
-          <div className="absolute inset-0 bg-web opacity-10 pointer-events-none" />
+          <div className="absolute inset-0 bg-web opacity-20 pointer-events-none" />
           
           <motion.div
             whileHover={{ scale: 1.15, rotate: 5 }}
             transition={{ type: 'spring', stiffness: 300 }}
-            className={`relative z-10 ${project.accentColor} transition-transform duration-300`}
+            className={`relative z-10 p-4 rounded-2xl bg-theme-2/90 border border-theme-3 group-hover:border-signature/70 group-hover:text-signature ${project.accentColor} transition-all duration-300`}
           >
             {project.icon}
           </motion.div>
@@ -188,7 +188,7 @@ const ProjectCard = ({ project, i, isInView }) => {
         <div className="p-7 flex-1 flex flex-col justify-between">
             <div>
               <div className="mb-3">
-                <h3 className="text-xl font-bold text-[#E6F6FF] font-heading group-hover:text-[#1EFEA0] transition-colors">
+                <h3 className="text-xl font-bold text-theme-6 font-heading group-hover:text-signature transition-colors">
                   {project.title}
                 </h3>
                 <p className={`text-[11px] font-display tracking-widest uppercase mt-1 ${project.accentColor}`}>
@@ -196,16 +196,19 @@ const ProjectCard = ({ project, i, isInView }) => {
                 </p>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#A9E4F7] mb-4 leading-relaxed">
+              <p className="text-xs sm:text-sm text-theme-5 mb-4 leading-relaxed">
                 {project.description}
               </p>
 
               {/* Highlights */}
               {project.highlights && project.highlights.length > 0 && (
-                <ul className="space-y-1.5 mb-5 bg-[#0B2A3D] p-3 rounded-xl border border-[#4DB6D6]/15 group-hover:border-[#4DB6D6]/30 transition-colors">
+                <ul className="space-y-1.5 mb-5 bg-theme-1 p-3.5 rounded-xl border border-theme-3/80 group-hover:border-theme-4/70 transition-colors">
                   {project.highlights.map((hl, hlIdx) => (
-                    <li key={hlIdx} className="text-xs text-[#A9E4F7] flex items-start gap-2">
-                      <span className="text-[#1EFEA0] mt-0.5 flex-shrink-0 blink-dot">
+                    <li key={hlIdx} className="text-xs text-theme-5 flex items-start gap-2">
+                      <span
+                        className="text-signature mt-0.5 flex-shrink-0 blink-dot"
+                        style={{ color: 'var(--signature-accent, #1EFFA2)' }}
+                      >
                         <HiCheck className="w-3.5 h-3.5" />
                       </span>
                       <span>{hl}</span>
@@ -216,12 +219,16 @@ const ProjectCard = ({ project, i, isInView }) => {
 
               {/* Tech Cluster */}
               <div className="flex flex-wrap gap-1.5 mb-6">
-                {project.tech.map((t) => (
+                {project.tech.map((t, tIdx) => (
                   <motion.span
                     key={t}
                     whileHover={{ scale: 1.08 }}
                     transition={{ duration: 0.15 }}
-                    className="text-[10px] font-medium text-[#E6F6FF] bg-[#0B2A3D] border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/40 px-2.5 py-1 rounded-md tracking-tight uppercase transition-colors cursor-default"
+                    className={`text-[10px] font-medium border px-2.5 py-1 rounded-md tracking-tight uppercase transition-colors cursor-default ${
+                      tIdx % 2 === 0
+                        ? 'text-theme-5 bg-theme-1 border-theme-3 hover:bg-theme-1 hover:text-signature hover:border-signature/80'
+                        : 'text-theme-6 bg-theme-3/35 border-theme-3 hover:bg-theme-1 hover:text-signature hover:border-signature/80'
+                    }`}
                   >
                     {t}
                   </motion.span>
@@ -231,7 +238,7 @@ const ProjectCard = ({ project, i, isInView }) => {
 
             {/* Actions: only render valid links */}
             {hasLinks ? (
-              <div className="flex gap-3 pt-3 border-t border-[#0B2A3D]/40">
+              <div className="flex gap-3 pt-3 border-t border-theme-3/50">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
@@ -248,7 +255,7 @@ const ProjectCard = ({ project, i, isInView }) => {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 btn-outline py-2 text-[11px] text-center flex items-center justify-center gap-1.5 border-[#4DB6D6]/40 text-[#4DB6D6]"
+                    className="flex-1 btn-outline py-2 text-[11px] text-center flex items-center justify-center gap-1.5"
                   >
                     <HiCode className="w-3.5 h-3.5" />
                     SOURCE
@@ -256,12 +263,17 @@ const ProjectCard = ({ project, i, isInView }) => {
                 )}
               </div>
             ) : (
-              <div className="pt-3 border-t border-[#0B2A3D]/40 flex items-center justify-between text-[11px] text-[#A9E4F7]">
-                <span className="italic flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#1EFEA0] blink-dot" />
+              <div className="pt-3 border-t border-theme-3/50 flex items-center justify-between text-[11px] text-theme-5">
+                <span className="italic flex items-center gap-2">
+                  <span
+                    className="w-2 h-2 rounded-full bg-signature blink-dot flex-shrink-0"
+                    style={{ backgroundColor: 'var(--signature-accent, #1EFFA2)' }}
+                  />
                   Enterprise / Internal System
                 </span>
-                <span className="font-mono text-[10px] uppercase text-[#A9E4F7]">Validated</span>
+                <span className="font-mono text-[10px] uppercase px-2 py-0.5 rounded bg-theme-1 border border-signature/50 text-signature">
+                  Validated
+                </span>
               </div>
             )}
         </div>
@@ -287,13 +299,13 @@ const Projects = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-20"
         >
-          <span className="text-sm font-display text-[#1EFEA0] uppercase tracking-[0.4em] mb-4 block">
+          <span className="inline-block text-xs font-display text-theme-5 bg-theme-2 border border-theme-3 px-4 py-1.5 rounded-full uppercase tracking-[0.35em] mb-4">
             Portfolio Showcase
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-[#E6F6FF]">
-            Featured <span className="text-[#4DB6D6]">Projects</span>
+          <h2 className="text-4xl md:text-6xl font-bold font-heading text-theme-6">
+            Featured <span className="text-theme-4">Projects</span>
           </h2>
-          <div className="w-24 h-1 bg-[#4DB6D6] mx-auto mt-6 rounded-full" />
+          <div className="w-24 h-1 section-divider mx-auto mt-6 rounded-full" />
         </motion.div>
 
         {/* Projects Grid */}

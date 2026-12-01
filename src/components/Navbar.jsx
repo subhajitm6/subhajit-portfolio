@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-scroll';
 import { motion, AnimatePresence } from 'framer-motion';
 import { HiMenuAlt3, HiX } from 'react-icons/hi';
+import ThemeSelector from './ui/ThemeSelector';
 
 const navLinks = [
   { name: 'Home', to: 'hero' },
@@ -45,26 +46,26 @@ const Navbar = () => {
         transition={{ duration: 0.6, ease: 'easeOut' }}
         className={`fixed top-0 left-0 right-0 z-[80] transition-all duration-300 ${
           scrolled
-            ? 'bg-[#0B2A3D]/90 backdrop-blur-xl border-b border-[#4DB6D6]/20 py-3 shadow-xl'
-            : 'bg-[#0B2A3D]/40 backdrop-blur-md py-5'
+            ? 'bg-theme-1/90 backdrop-blur-xl border-b border-theme-3 py-3 shadow-xl'
+            : 'bg-theme-1/50 backdrop-blur-md py-5 border-b border-theme-3/30'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-2">
           {/* Logo */}
           <Link to="hero" smooth duration={500} className="cursor-pointer group flex-shrink-0">
             <motion.div
               whileHover={{ scale: 1.03 }}
               className="flex items-center gap-2"
             >
-              <span className="text-xl sm:text-2xl font-black font-heading tracking-tight text-[#E6F6FF]">
-                SUBHAJIT<span className="text-[#1EFEA0] group-hover:text-[#4DB6D6] transition-colors">.DEV</span>
+              <span className="text-xl sm:text-2xl font-black font-heading tracking-tight text-theme-6">
+                SUBHAJIT<span className="text-signature" style={{ color: 'var(--signature-accent)' }}>.DEV</span>
               </span>
             </motion.div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-3 xl:gap-5">
-            <div className="flex items-center gap-1 bg-[#104E6F] px-2 py-1.5 rounded-full border border-[#4DB6D6]/20">
+          <div className="hidden lg:flex items-center gap-2 xl:gap-4">
+            <div className="flex items-center gap-0.5 bg-theme-2 px-1.5 py-1 rounded-full border border-theme-3">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
@@ -73,33 +74,39 @@ const Navbar = () => {
                   duration={500}
                   offset={-75}
                   spy
-                  activeClass="!text-[#0B2A3D] !bg-[#1EFEA0]"
-                  className="px-2.5 xl:px-3.5 py-1.5 text-[11px] xl:text-xs font-semibold text-[#A9E4F7] hover:text-[#E6F6FF] cursor-pointer transition-all duration-200 rounded-full uppercase tracking-wider font-display whitespace-nowrap"
+                  activeClass="!text-signature !bg-theme-1/85 shadow-[inset_0_-2px_0_var(--signature-accent)]"
+                  className="px-2 xl:px-3 py-1.5 text-[10px] xl:text-[11px] font-semibold text-theme-5 hover:text-signature hover:bg-theme-3/45 cursor-pointer transition-all duration-200 rounded-full uppercase tracking-wider font-display whitespace-nowrap"
                 >
                   {link.name}
                 </Link>
               ))}
             </div>
 
+            <ThemeSelector />
+
             <Link
               to="contact"
               smooth
               duration={500}
               offset={-75}
-              className="btn-primary text-[11px] xl:text-xs px-5 py-2 rounded-full cursor-pointer whitespace-nowrap flex-shrink-0"
+              className="btn-signature text-[10px] xl:text-[11px] px-4 xl:px-5 py-2 rounded-full cursor-pointer whitespace-nowrap flex-shrink-0"
             >
               SIGNAL ME
             </Link>
           </div>
 
-          {/* Mobile Menu Toggle Button */}
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="lg:hidden p-2 text-2xl text-[#E6F6FF] hover:text-[#1EFEA0] transition-colors bg-[#104E6F]/70 rounded-xl border border-[#4DB6D6]/30 cursor-pointer"
-            aria-label="Toggle navigation menu"
-          >
-            {mobileOpen ? <HiX /> : <HiMenuAlt3 />}
-          </button>
+          {/* Mobile & Tablet Controls */}
+          <div className="lg:hidden flex items-center gap-2">
+            <ThemeSelector onOpen={() => setMobileOpen(false)} />
+
+            <button
+              onClick={() => setMobileOpen(!mobileOpen)}
+              className="p-2 text-2xl text-theme-6 hover:text-theme-5 transition-colors bg-theme-2 hover:bg-theme-3/50 rounded-xl border border-theme-3 hover:border-theme-4 cursor-pointer"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileOpen ? <HiX /> : <HiMenuAlt3 />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu Backdrop & Drawer */}
@@ -112,7 +119,7 @@ const Navbar = () => {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setMobileOpen(false)}
-                className="fixed inset-0 top-[65px] bg-[#0B2A3D]/70 backdrop-blur-sm z-[75] lg:hidden"
+                className="fixed inset-0 top-[65px] bg-theme-1/80 backdrop-blur-sm z-[75] lg:hidden"
               />
 
               {/* Menu Card */}
@@ -121,7 +128,7 @@ const Navbar = () => {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -15, scale: 0.95 }}
                 transition={{ duration: 0.2 }}
-                className="absolute top-full left-4 right-4 mt-2 bg-[#0B2A3D] rounded-2xl border border-[#4DB6D6]/30 shadow-2xl overflow-hidden z-[80] lg:hidden p-4"
+                className="absolute top-full left-4 right-4 mt-2 bg-theme-2 rounded-2xl border border-theme-3 shadow-2xl overflow-hidden z-[80] lg:hidden p-4"
               >
                 <div className="flex flex-col gap-1 max-h-[70vh] overflow-y-auto">
                   {navLinks.map((link) => (
@@ -132,19 +139,21 @@ const Navbar = () => {
                       duration={500}
                       offset={-75}
                       onClick={() => setMobileOpen(false)}
-                      className="px-4 py-3 text-xs font-bold text-[#A9E4F7] hover:text-[#0B2A3D] hover:bg-[#1EFEA0] rounded-xl cursor-pointer transition-all uppercase tracking-wider"
+                      activeClass="!bg-theme-1 !text-signature border-l-4 border-signature"
+                      spy
+                      className="px-4 py-3 text-xs font-bold text-theme-5 hover:text-signature hover:bg-theme-3/45 rounded-xl cursor-pointer transition-all uppercase tracking-wider"
                     >
                       {link.name}
                     </Link>
                   ))}
-                  <div className="pt-2 mt-2 border-t border-[#4DB6D6]/20">
+                  <div className="pt-2 mt-2 border-t border-theme-3/70">
                     <Link
                       to="contact"
                       smooth
                       duration={500}
                       offset={-75}
                       onClick={() => setMobileOpen(false)}
-                      className="btn-primary w-full py-3 text-center text-xs font-bold uppercase tracking-wider rounded-xl block"
+                      className="btn-signature w-full py-3 text-center text-xs font-bold uppercase tracking-wider rounded-xl block"
                     >
                       SIGNAL ME
                     </Link>

@@ -31,13 +31,13 @@ const Education = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="text-sm font-display text-[#1EFEA0] uppercase tracking-[0.4em] mb-4 block">
+          <span className="inline-block text-xs font-display text-theme-5 bg-theme-2 border border-theme-3 px-4 py-1.5 rounded-full uppercase tracking-[0.35em] mb-4">
             Academic Foundation
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-[#E6F6FF]">
-            Formal <span className="text-[#4DB6D6]">Education</span>
+          <h2 className="text-4xl md:text-6xl font-bold font-heading text-theme-6">
+            Formal <span className="text-theme-4">Education</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-[#1EFEA0] to-[#4DB6D6] mx-auto mt-6 rounded-full" />
+          <div className="w-24 h-1 section-divider mx-auto mt-6 rounded-full" />
         </motion.div>
 
         {/* Education Timeline / Cards */}
@@ -49,43 +49,43 @@ const Education = () => {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: idx * 0.2 }}
               whileHover={{ scale: 1.01 }}
-              className="rounded-2xl p-7 sm:p-9 border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/50 transition-all relative group bg-[#104E6F]/60"
+              className="rounded-2xl p-7 sm:p-9 border border-theme-3 hover:border-signature/75 transition-all relative group bg-theme-2 shadow-lg"
             >
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-[#1EFEA0]/15 border border-[#1EFEA0]/30 flex items-center justify-center flex-shrink-0 text-[#1EFEA0] text-2xl">
+                  <div className="w-12 h-12 rounded-xl bg-theme-3/40 border border-theme-4/60 group-hover:bg-signature group-hover:text-theme-1 group-hover:border-signature flex items-center justify-center flex-shrink-0 text-theme-5 text-2xl transition-colors">
                     <HiAcademicCap />
                   </div>
                   <div>
-                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-[#E6F6FF] group-hover:text-[#1EFEA0] transition-colors">
+                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-theme-6 group-hover:text-signature transition-colors">
                       {edu.degree}
                     </h3>
-                    <p className="text-sm font-medium text-[#A9E4F7] mt-1">
+                    <p className="text-sm font-medium text-theme-5 mt-1">
                       {edu.institution}
                     </p>
-                    <p className="text-xs text-[#4DB6D6] font-medium mt-0.5">
+                    <p className="text-xs text-theme-4 font-semibold mt-0.5">
                       {edu.university}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex flex-row md:flex-col items-start md:items-end justify-between gap-2 border-t md:border-t-0 pt-3 md:pt-0 border-[#4DB6D6]/20 flex-shrink-0">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#E6F6FF] bg-[#0B2A3D] px-3 py-1 rounded-full border border-[#4DB6D6]/20 whitespace-nowrap">
-                    <HiCalendar className="text-[#4DB6D6] flex-shrink-0" />
+                <div className="flex flex-row md:flex-col items-start md:items-end justify-between gap-2 border-t md:border-t-0 pt-3 md:pt-0 border-theme-3/50 flex-shrink-0">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono text-theme-5 bg-theme-1 px-3 py-1 rounded-full border border-theme-3 whitespace-nowrap">
+                    <HiCalendar className="text-theme-4 flex-shrink-0" />
                     {edu.duration}
                   </span>
-                  <span className="inline-flex items-center text-xs font-bold font-mono text-[#1EFEA0] bg-[#1EFEA0]/15 px-3 py-1 rounded-full border border-[#1EFEA0]/30 whitespace-nowrap">
+                  <span className="inline-flex items-center text-xs font-bold font-mono text-signature bg-theme-1 px-3 py-1 rounded-full border border-signature/70 whitespace-nowrap">
                     {edu.grade}
                   </span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-[#A9E4F7] mb-4 ml-0 md:ml-16">
-                <HiLocationMarker className="text-[#1EFEA0]" />
+              <div className="flex items-center gap-2 text-xs text-theme-5 mb-4 ml-0 md:ml-16">
+                <HiLocationMarker className="text-theme-4" />
                 <span>{edu.location}</span>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#A9E4F7] leading-relaxed ml-0 md:ml-16 pt-3 border-t border-[#4DB6D6]/20">
+              <p className="text-xs sm:text-sm text-theme-5 leading-relaxed ml-0 md:ml-16 pt-3 border-t border-theme-3/50">
                 {edu.details}
               </p>
             </motion.div>

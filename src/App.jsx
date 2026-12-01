@@ -57,7 +57,7 @@ function App() {
   }, []);
 
   return (
-    <div className="relative bg-[#0B2A3D] min-h-screen text-[#E6F6FF] overflow-x-hidden">
+    <div className="relative bg-theme-1 min-h-screen text-theme-6 overflow-x-hidden transition-colors duration-300">
       <Navbar />
       <main className="relative z-10">
         <Hero />

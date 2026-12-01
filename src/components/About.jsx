@@ -38,13 +38,13 @@ const About = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="text-sm font-display text-[#1EFEA0] uppercase tracking-[0.4em] mb-4 block">
+          <span className="inline-block text-xs font-display text-theme-5 bg-theme-2 border border-theme-3 px-4 py-1.5 rounded-full uppercase tracking-[0.35em] mb-4">
             About Me
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-[#E6F6FF]">
-            Digital <span className="text-[#4DB6D6]">Specialist</span>
+          <h2 className="text-4xl md:text-6xl font-bold font-heading text-theme-6">
+            Digital <span className="text-theme-4">Specialist</span>
           </h2>
-          <div className="w-24 h-1 bg-[#4DB6D6] mx-auto mt-6 rounded-full" />
+          <div className="w-24 h-1 section-divider mx-auto mt-6 rounded-full" />
         </motion.div>
 
         <div className="grid lg:grid-cols-5 gap-12 items-center">
@@ -55,14 +55,14 @@ const About = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="lg:col-span-3"
           >
-            <div className="glass-card rounded-2xl p-8 sm:p-10 border-l-4 border-[#1EFEA0] bg-[#104E6F]">
-              <p className="text-[#E6F6FF] leading-relaxed text-xl mb-6">
-                I am <span className="text-[#1EFEA0] font-semibold">Subhajit Manna</span>, a Full Stack Developer with <span className="text-[#4DB6D6] font-semibold">2+ years of experience</span> building secure, data-driven web applications using <span className="text-[#E6F6FF] font-medium">Laravel, PHP, React.js, and MySQL</span>.
+            <div className="rounded-2xl p-8 sm:p-10 border border-theme-3 border-l-4 border-l-signature bg-theme-2 shadow-lg">
+              <p className="text-theme-6 leading-relaxed text-xl mb-6">
+                I am <span className="text-signature font-semibold" style={{ color: 'var(--signature-accent, #1EFFA2)' }}>Subhajit Manna</span>, a Full Stack Developer with <span className="text-signature font-semibold" style={{ color: 'var(--signature-accent, #1EFFA2)' }}>2+ years of experience</span> building secure, data-driven web applications using <span className="text-theme-6 font-medium">Laravel, PHP, React.js, and MySQL</span>.
               </p>
-              <p className="text-[#A9E4F7] leading-relaxed mb-6">
-                I specialize in <span className="text-[#4DB6D6] font-medium">REST API development, workflow automation, role-based access control (RBAC), and dashboard engineering</span>. My work spans enterprise payroll automation, retail management systems, and SaaS API testing platforms.
+              <p className="text-theme-5 leading-relaxed mb-6">
+                I specialize in <span className="text-signature font-medium" style={{ color: 'var(--signature-accent, #1EFFA2)' }}>REST API development, workflow automation, role-based access control (RBAC), and dashboard engineering</span>. My work spans enterprise payroll automation, retail management systems, and SaaS API testing platforms.
               </p>
-              <p className="text-[#A9E4F7] leading-relaxed">
+              <p className="text-theme-5/90 leading-relaxed">
                 Whether architecting scalable backend APIs, optimizing relational schemas, or crafting fluid responsive interfaces, I focus on measurable business impact, clean MVC architecture, and exceptional user experience.
               </p>
 
@@ -77,10 +77,10 @@ const About = () => {
                     key={stat.label}
                     whileHover={{ y: -4, scale: 1.03 }}
                     transition={{ duration: 0.2 }}
-                    className="text-center group p-4 rounded-xl bg-[#0B2A3D] border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/50 transition-colors duration-300 cursor-default"
+                    className="text-center group p-4 rounded-xl bg-theme-1 border border-theme-3 hover:bg-theme-3/30 hover:border-signature/80 transition-all duration-300 cursor-default"
                   >
-                    <div className="text-3xl font-bold text-[#1EFEA0] group-hover:text-[#4DB6D6] transition-colors">{stat.num}</div>
-                    <div className="text-[10px] uppercase tracking-widest text-[#A9E4F7] group-hover:text-[#E6F6FF] mt-2 font-display transition-colors">{stat.label}</div>
+                    <div className="text-3xl font-bold text-signature group-hover:text-theme-4 transition-colors">{stat.num}</div>
+                    <div className="text-[10px] uppercase tracking-widest text-theme-5 group-hover:text-theme-6 mt-2 font-display transition-colors">{stat.label}</div>
                   </motion.div>
                 ))}
               </div>
@@ -101,15 +101,15 @@ const About = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.6 + i * 0.15 }}
                 whileHover={{ x: 6, transition: { duration: 0.2 } }}
-                className="rounded-xl p-6 cursor-default group border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/50 bg-[#104E6F] transition-all duration-300"
+                className="rounded-xl p-6 cursor-default group border border-theme-3 hover:border-signature/75 bg-theme-2 hover:bg-theme-2/90 transition-all duration-300 shadow-md"
               >
                 <div className="flex items-center gap-5">
-                  <div className="p-3 rounded-lg bg-[#0B2A3D] text-[#1EFEA0] group-hover:bg-[#1EFEA0] group-hover:text-[#0B2A3D] transition-colors duration-300 border border-[#4DB6D6]/20">
+                  <div className="p-3 rounded-lg bg-theme-3/35 text-theme-5 group-hover:bg-signature group-hover:text-theme-1 transition-colors duration-300 border border-theme-3 group-hover:border-signature">
                     {item.icon}
                   </div>
                   <div>
-                    <h3 className="font-bold text-[#E6F6FF] group-hover:text-[#1EFEA0] transition-colors mb-1">{item.title}</h3>
-                    <p className="text-sm text-[#A9E4F7] leading-snug">{item.desc}</p>
+                    <h3 className="font-bold text-theme-6 group-hover:text-signature transition-colors mb-1">{item.title}</h3>
+                    <p className="text-sm text-theme-5 leading-snug">{item.desc}</p>
                   </div>
                 </div>
               </motion.div>

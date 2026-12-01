@@ -47,8 +47,9 @@ const Hero = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="text-5xl sm:text-7xl lg:text-8xl font-bold mb-6 tracking-tight font-heading"
           >
-            <span className="text-[#E6F6FF]">Hi, I'm </span>
-            <span className="text-[#4DB6D6]">Subhajit Manna</span>
+            <span className="text-theme-6">Hi, I'm </span>
+            <span className="text-signature">Subhajit </span>
+            <span className="text-theme-4">Manna</span>
           </motion.h1>
 
           {/* Typing Animation Subheading */}
@@ -58,18 +59,22 @@ const Hero = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="mb-8 min-h-[40px] flex items-center"
           >
-            <h2 className="text-xl sm:text-3xl font-display text-[#1EFEA0] tracking-widest uppercase">
+            <span className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-theme-2 border border-theme-3 text-base sm:text-xl font-display text-theme-5 tracking-widest uppercase">
+              <span
+                className="w-2 h-2 rounded-full bg-signature blink-dot flex-shrink-0"
+                style={{ backgroundColor: 'var(--signature-accent, #1EFFA2)' }}
+              />
               Full Stack Developer
-            </h2>
+            </span>
           </motion.div>
-          
+
           <motion.div
-             initial={{ opacity: 0 }}
-             animate={{ opacity: 1 }}
-             transition={{ delay: 0.6 }}
-             className="mb-10"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.6 }}
+            className="mb-10"
           >
-            <span className="text-lg sm:text-2xl font-light text-[#A9E4F7] italic">
+            <span className="text-lg sm:text-2xl font-light text-theme-5 italic">
               <TypeAnimation
                 sequence={[
                   'Laravel & React.js Full Stack Specialist',
@@ -77,6 +82,8 @@ const Hero = () => {
                   'REST APIs, RBAC & Workflow Automation',
                   2200,
                   'SaaS Platforms & Payroll Automation',
+                  2200,
+                  'FastAPI & PostgreSQL Developer',
                   2200,
                   'Crafting secure, high-performance web systems',
                   2200,
@@ -97,7 +104,7 @@ const Hero = () => {
             className="flex flex-col sm:flex-row items-center gap-6"
           >
             <Link to="projects" smooth duration={500} offset={-80} className="w-full sm:w-auto">
-              <button className="w-full sm:w-auto btn-primary group flex items-center justify-center gap-2">
+              <button className="w-full sm:w-auto btn-signature group flex items-center justify-center gap-2">
                 <span>View Projects</span>
                 <HiArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
               </button>
@@ -105,7 +112,7 @@ const Hero = () => {
 
             <a href="/resume.pdf" className="w-full sm:w-auto" download>
               <button className="w-full sm:w-auto btn-outline flex items-center justify-center gap-2">
-                <HiDownload className="w-4 h-4" />
+                <HiDownload className="w-4 h-4 text-theme-4" />
                 <span>Download Resume</span>
               </button>
             </a>
@@ -127,11 +134,11 @@ const Hero = () => {
       <motion.div
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 cursor-pointer opacity-80 hover:opacity-100 transition-opacity"
+        className="absolute bottom-10 left-1/2 -translate-x-1/2 cursor-pointer opacity-85 hover:opacity-100 transition-opacity"
       >
         <Link to="about" smooth duration={500}>
-          <div className="w-6 h-10 border border-[#4DB6D6]/40 rounded-full flex justify-center pt-2">
-            <div className="w-1.5 h-2 bg-[#1EFEA0] rounded-full" />
+          <div className="w-6 h-10 border-2 border-theme-3 hover:border-signature bg-theme-2/50 rounded-full flex justify-center pt-2 transition-colors">
+            <div className="w-1.5 h-2 bg-signature rounded-full" />
           </div>
         </Link>
       </motion.div>

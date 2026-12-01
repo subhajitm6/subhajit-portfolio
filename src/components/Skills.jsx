@@ -14,8 +14,8 @@ const skillCategories = [
   {
     title: 'Backend Engineering',
     subtitle: 'APIs & Server Architecture',
-    color: 'text-[#1EFEA0]',
-    icon: <HiServer className="w-5 h-5 text-[#1EFEA0]" />,
+    color: 'text-theme-4',
+    icon: <HiServer className="w-5 h-5 text-theme-4" />,
     skills: [
       { name: 'PHP', icon: <SiPhp /> },
       { name: 'Laravel', icon: <SiLaravel /> },
@@ -27,8 +27,8 @@ const skillCategories = [
   {
     title: 'Frontend Development',
     subtitle: 'User Interfaces & Client State',
-    color: 'text-[#4DB6D6]',
-    icon: <HiCode className="w-5 h-5 text-[#4DB6D6]" />,
+    color: 'text-theme-5',
+    icon: <HiCode className="w-5 h-5 text-theme-5" />,
     skills: [
       { name: 'JavaScript (ES6+)', icon: <SiJavascript /> },
       { name: 'React.js', icon: <SiReact /> },
@@ -41,8 +41,8 @@ const skillCategories = [
   {
     title: 'Databases & Storage',
     subtitle: 'Data Modeling & Query Optimization',
-    color: 'text-[#1EFEA0]',
-    icon: <HiDatabase className="w-5 h-5 text-[#1EFEA0]" />,
+    color: 'text-theme-4',
+    icon: <HiDatabase className="w-5 h-5 text-theme-4" />,
     skills: [
       { name: 'MySQL', icon: <SiMysql /> },
       { name: 'PostgreSQL', icon: <SiPostgresql /> },
@@ -52,8 +52,8 @@ const skillCategories = [
   {
     title: 'API Testing & Platforms',
     subtitle: 'Testing, Version Control & DevOps',
-    color: 'text-[#4DB6D6]',
-    icon: <HiCog className="w-5 h-5 text-[#4DB6D6]" />,
+    color: 'text-theme-5',
+    icon: <HiCog className="w-5 h-5 text-theme-5" />,
     skills: [
       { name: 'Swagger / OpenAPI', icon: <VscFileCode /> },
       { name: 'Postman', icon: <SiPostman /> },
@@ -67,8 +67,8 @@ const skillCategories = [
   {
     title: 'Additional Technologies',
     subtitle: 'Specialized Enterprise & App Tools',
-    color: 'text-[#1EFEA0]',
-    icon: <HiCollection className="w-5 h-5 text-[#1EFEA0]" />,
+    color: 'text-theme-4',
+    icon: <HiCollection className="w-5 h-5 text-theme-4" />,
     skills: [
       { name: 'n8n', icon: <SiN8N /> },
       { name: 'Java', icon: <FaJava /> },
@@ -80,8 +80,8 @@ const skillCategories = [
   {
     title: 'Core Software Concepts',
     subtitle: 'Architecture, Security & Methodologies',
-    color: 'text-[#4DB6D6]',
-    icon: <HiCheckCircle className="w-5 h-5 text-[#4DB6D6]" />,
+    color: 'text-theme-5',
+    icon: <HiCheckCircle className="w-5 h-5 text-signature" style={{ color: 'var(--signature-accent, #1EFFA2)' }} />,
     skills: [
       { name: 'System Design' },
       { name: 'Object-Oriented Programming (OOP)' },
@@ -111,13 +111,13 @@ const Skills = () => {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <span className="text-sm font-display text-[#4DB6D6] uppercase tracking-[0.4em] mb-4 block">
+          <span className="inline-block text-xs font-display text-theme-5 bg-theme-2 border border-theme-3 px-4 py-1.5 rounded-full uppercase tracking-[0.35em] mb-4">
             Technical Stack
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-[#E6F6FF]">
-            Core <span className="text-[#1EFEA0]">Architecture</span>
+          <h2 className="text-4xl md:text-6xl font-bold font-heading text-theme-6">
+            Core <span className="text-theme-4">Architecture</span>
           </h2>
-          <div className="w-24 h-1 bg-[#4DB6D6] mx-auto mt-6 rounded-full" />
+          <div className="w-24 h-1 section-divider mx-auto mt-6 rounded-full" />
         </motion.div>
 
         {/* Skills Grid */}
@@ -129,38 +129,42 @@ const Skills = () => {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: catIdx * 0.08 }}
               whileHover={{ y: -6, transition: { duration: 0.25 } }}
-              className="rounded-2xl p-6 sm:p-7 border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/50 bg-[#104E6F] flex flex-col justify-between transition-colors duration-300 group shadow-md"
+              className="rounded-2xl p-6 sm:p-7 border border-theme-3 hover:border-signature/75 bg-theme-2 flex flex-col justify-between transition-all duration-300 group shadow-md"
             >
               <div>
-                <div className="flex items-start justify-between mb-6 border-b border-[#0B2A3D]/40 pb-4">
+                <div className="flex items-start justify-between mb-6 border-b border-theme-3/60 pb-4">
                   <div>
-                    <h3 className={`text-xl font-bold font-heading ${category.color} group-hover:text-[#E6F6FF] transition-colors`}>
+                    <h3 className={`text-xl font-bold font-heading ${category.color} group-hover:text-theme-6 transition-colors`}>
                       {category.title}
                     </h3>
-                    <p className="text-[11px] text-[#A9E4F7] uppercase tracking-wider mt-1">
+                    <p className="text-[11px] text-theme-5 uppercase tracking-wider mt-1">
                       {category.subtitle}
                     </p>
                   </div>
-                  <div className="h-9 w-9 border border-[#4DB6D6]/30 group-hover:border-[#1EFEA0]/50 rounded-lg flex items-center justify-center bg-[#0B2A3D] transition-colors">
+                  <div className="h-10 w-10 border border-theme-3 group-hover:border-signature group-hover:text-signature rounded-xl flex items-center justify-center bg-theme-3/30 group-hover:bg-theme-1 transition-colors">
                     {category.icon}
                   </div>
                 </div>
 
                 {/* Skill Badges */}
                 <div className="flex flex-wrap gap-2.5">
-                  {category.skills.map((skill, skillIdx) => (
+                  {category.skills.map((skill, sIdx) => (
                     <motion.div
                       key={skill.name}
                       whileHover={{ scale: 1.05 }}
                       transition={{ duration: 0.15 }}
-                      className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#0B2A3D] border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/50 text-[#E6F6FF] cursor-default transition-colors"
+                      className={`group/badge flex items-center gap-2 px-3 py-1.5 rounded-lg border hover:bg-theme-1 hover:border-signature/80 text-theme-6 cursor-default transition-all ${
+                        sIdx % 2 === 0
+                          ? 'bg-theme-1 border-theme-3'
+                          : 'bg-theme-3/30 border-theme-3/80'
+                      }`}
                     >
                       {skill.icon && (
-                        <span className={`${category.color} text-sm`}>
+                        <span className={`${sIdx % 2 === 0 ? 'text-theme-4' : 'text-theme-5'} group-hover/badge:text-signature text-sm transition-colors`}>
                           {skill.icon}
                         </span>
                       )}
-                      <span className="text-xs font-medium tracking-wide">
+                      <span className="text-xs font-medium tracking-wide text-theme-5 group-hover/badge:text-theme-6 transition-colors">
                         {skill.name}
                       </span>
                     </motion.div>

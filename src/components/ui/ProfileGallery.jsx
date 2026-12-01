@@ -76,17 +76,17 @@ const ProfileGallery = ({ images = [] }) => {
             style={{
               transform: 'translate(-50%, -50%) translateX(-48%) translateZ(-30px) rotateY(18deg) scale(0.86)',
               zIndex: 20,
-              opacity: 0.75,
+              opacity: 0.78,
             }}
           >
-            <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[#4DB6D6]/30 bg-[#104E6F] shadow-lg">
+            <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-theme-3 group-hover:border-theme-4/80 bg-theme-2 shadow-lg transition-colors duration-300">
               <img
                 src={previewItems[0].src}
                 alt={previewItems[0].alt || 'Gallery photo'}
                 className="w-full h-full object-cover object-top select-none pointer-events-none"
                 draggable={false}
               />
-              <div className="absolute inset-0 bg-[#0B2A3D]/40 transition-colors group-hover:bg-[#0B2A3D]/25" />
+              <div className="absolute inset-0 bg-theme-1/45 transition-colors group-hover:bg-theme-2/25" />
             </div>
           </div>
 
@@ -96,17 +96,17 @@ const ProfileGallery = ({ images = [] }) => {
             style={{
               transform: 'translate(-50%, -50%) translateX(48%) translateZ(-30px) rotateY(-18deg) scale(0.86)',
               zIndex: 20,
-              opacity: 0.75,
+              opacity: 0.78,
             }}
           >
-            <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[#4DB6D6]/30 bg-[#104E6F] shadow-lg">
+            <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-theme-3 group-hover:border-theme-4/80 bg-theme-2 shadow-lg transition-colors duration-300">
               <img
                 src={previewItems[2].src}
                 alt={previewItems[2].alt || 'Gallery photo'}
                 className="w-full h-full object-cover object-top select-none pointer-events-none"
                 draggable={false}
               />
-              <div className="absolute inset-0 bg-[#0B2A3D]/40 transition-colors group-hover:bg-[#0B2A3D]/25" />
+              <div className="absolute inset-0 bg-theme-1/45 transition-colors group-hover:bg-theme-2/25" />
             </div>
           </div>
 
@@ -119,7 +119,7 @@ const ProfileGallery = ({ images = [] }) => {
               opacity: 1,
             }}
           >
-            <div className="relative w-full h-full rounded-2xl overflow-hidden border border-[#1EFEA0] group-hover:border-[#4DB6D6] bg-[#104E6F] shadow-xl transition-colors duration-300">
+            <div className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-theme-4 group-hover:border-signature bg-theme-2 shadow-xl transition-colors duration-300">
               <img
                 src={previewItems[1].src}
                 alt={previewItems[1].alt || 'Gallery photo'}
@@ -127,9 +127,9 @@ const ProfileGallery = ({ images = [] }) => {
                 draggable={false}
               />
               {/* Subtle hover overlay badge */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B2A3D]/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#104E6F]/90 border border-[#1EFEA0]/40 text-[#E6F6FF] text-xs font-mono tracking-wider">
-                  <HiArrowsExpand className="w-3.5 h-3.5 text-[#1EFEA0]" />
+              <div className="absolute inset-0 bg-gradient-to-t from-theme-1/90 via-theme-2/25 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-center pb-6">
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-theme-1/90 border border-signature/80 text-theme-6 text-xs font-mono tracking-wider">
+                  <HiArrowsExpand className="w-3.5 h-3.5 text-signature" />
                   Open Gallery
                 </span>
               </div>
@@ -138,8 +138,11 @@ const ProfileGallery = ({ images = [] }) => {
         </div>
 
         {/* Minimal indicator pill */}
-        <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#104E6F]/70 border border-[#4DB6D6]/30 text-[11px] font-mono text-[#A9E4F7] group-hover:border-[#1EFEA0]/50 group-hover:text-[#E6F6FF] transition-all">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#1EFEA0]" />
+        <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-theme-2 border border-theme-3 group-hover:bg-theme-1 group-hover:border-signature/80 text-[11px] font-mono text-theme-5 group-hover:text-theme-6 transition-all">
+          <span
+            className="w-2 h-2 rounded-full bg-signature blink-dot flex-shrink-0"
+            style={{ backgroundColor: 'var(--signature-accent, #1EFFA2)' }}
+          />
           <span>{images.length} Photos • Click to expand</span>
         </div>
       </div>
@@ -157,7 +160,7 @@ const ProfileGallery = ({ images = [] }) => {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.25 }}
                   onClick={() => setIsOverlayOpen(false)}
-                  className="fixed inset-0 z-[9990] bg-[#0B2A3D]/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-8"
+                  className="fixed inset-0 z-[9990] bg-theme-1/95 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 md:p-8"
                 >
                   {/* Modal Container */}
                   <motion.div
@@ -166,17 +169,17 @@ const ProfileGallery = ({ images = [] }) => {
                     exit={{ opacity: 0, scale: 0.95, y: 15 }}
                     transition={{ duration: 0.3, ease: 'easeOut' }}
                     onClick={(e) => e.stopPropagation()}
-                    className="relative w-full max-w-6xl max-h-[92vh] flex flex-col rounded-3xl bg-[#0B2A3D] border border-[#4DB6D6]/30 shadow-2xl overflow-hidden"
+                    className="relative w-full max-w-6xl max-h-[92vh] flex flex-col rounded-3xl bg-theme-1 border border-theme-3 shadow-2xl overflow-hidden"
                   >
                     {/* Header Bar */}
-                    <div className="flex items-center justify-between px-6 py-4 border-b border-[#4DB6D6]/20 bg-[#104E6F]/40 flex-shrink-0">
+                    <div className="flex items-center justify-between px-6 py-4 border-b border-theme-3 bg-theme-2 flex-shrink-0">
                       <div className="flex items-center gap-3">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#1EFEA0]" />
+                        <span className="w-2.5 h-2.5 rounded-full bg-signature" />
                         <div>
-                          <h3 className="text-base sm:text-lg font-bold font-heading text-[#E6F6FF]">
+                          <h3 className="text-base sm:text-lg font-bold font-heading text-theme-6">
                             Photo Gallery
                           </h3>
-                          <p className="text-xs text-[#A9E4F7]">
+                          <p className="text-xs text-theme-5">
                             {images.length} Curated Portraits & Moments
                           </p>
                         </div>
@@ -187,7 +190,7 @@ const ProfileGallery = ({ images = [] }) => {
                         type="button"
                         onClick={() => setIsOverlayOpen(false)}
                         aria-label="Close gallery"
-                        className="p-2 rounded-xl bg-[#0B2A3D] hover:bg-[#104E6F] text-[#A9E4F7] hover:text-[#E6F6FF] border border-[#4DB6D6]/30 hover:border-[#1EFEA0]/50 transition-all cursor-pointer"
+                        className="p-2 rounded-xl bg-theme-3/45 hover:bg-signature text-theme-6 hover:text-theme-1 border border-theme-3 hover:border-signature transition-all cursor-pointer"
                       >
                         <HiX className="w-5 h-5" />
                       </button>
@@ -205,7 +208,7 @@ const ProfileGallery = ({ images = [] }) => {
                               transition={{ duration: 0.4, delay: index * 0.05 }}
                               whileHover={{ y: -4, transition: { duration: 0.2 } }}
                               onClick={() => setSelectedImage(item)}
-                              className="group/card mb-4 sm:mb-6 break-inside-avoid relative rounded-2xl overflow-hidden border border-[#4DB6D6]/20 hover:border-[#1EFEA0]/60 bg-[#104E6F]/50 transition-all cursor-pointer shadow-md"
+                              className="group/card mb-4 sm:mb-6 break-inside-avoid relative rounded-2xl overflow-hidden border border-theme-3 hover:border-signature bg-theme-2 transition-all cursor-pointer shadow-md"
                             >
                               <img
                                 src={item.src}
@@ -213,12 +216,12 @@ const ProfileGallery = ({ images = [] }) => {
                                 className="w-full h-auto object-cover block transition-transform duration-500 group-hover/card:scale-105"
                                 loading="lazy"
                               />
-                              <div className="absolute inset-0 bg-gradient-to-t from-[#0B2A3D]/90 via-[#0B2A3D]/20 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                                <p className="text-xs sm:text-sm font-semibold text-[#E6F6FF]">
+                              <div className="absolute inset-0 bg-gradient-to-t from-theme-1/90 via-theme-2/25 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                                <p className="text-xs sm:text-sm font-semibold text-theme-6">
                                   {item.alt || `Photo ${index + 1}`}
                                 </p>
-                                <span className="text-[10px] text-[#1EFEA0] mt-1 font-mono flex items-center gap-1">
-                                  <HiArrowsExpand className="w-3 h-3" />
+                                <span className="text-[10px] text-signature mt-1 font-mono flex items-center gap-1">
+                                  <HiArrowsExpand className="w-3 h-3 text-signature" />
                                   Click to expand
                                 </span>
                               </div>
@@ -229,9 +232,9 @@ const ProfileGallery = ({ images = [] }) => {
                     </div>
 
                     {/* Footer status */}
-                    <div className="px-6 py-3 border-t border-[#4DB6D6]/20 bg-[#104E6F]/30 flex items-center justify-between text-xs text-[#A9E4F7]">
+                    <div className="px-6 py-3 border-t border-theme-3 bg-theme-2/80 flex items-center justify-between text-xs text-theme-5">
                       <span>Click any image for full view</span>
-                      <span className="font-mono text-[#1EFEA0]">Press ESC to close</span>
+                      <span className="font-mono text-signature bg-theme-1 px-2.5 py-0.5 rounded border border-signature/50">Press ESC to close</span>
                     </div>
                   </motion.div>
                 </motion.div>
@@ -247,14 +250,14 @@ const ProfileGallery = ({ images = [] }) => {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
                   onClick={() => setSelectedImage(null)}
-                  className="fixed inset-0 z-[9995] bg-[#0B2A3D]/95 backdrop-blur-lg flex items-center justify-center p-4 sm:p-8"
+                  className="fixed inset-0 z-[9995] bg-theme-1/95 backdrop-blur-lg flex items-center justify-center p-4 sm:p-8"
                 >
                   {/* Close Button Top Right */}
                   <button
                     type="button"
                     onClick={() => setSelectedImage(null)}
                     aria-label="Close photo view"
-                    className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 p-2.5 rounded-full bg-[#104E6F] hover:bg-[#1EFEA0] text-[#E6F6FF] hover:text-[#0B2A3D] border border-[#4DB6D6]/40 transition-all cursor-pointer shadow-lg"
+                    className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 p-2.5 rounded-full bg-theme-2 hover:bg-signature text-theme-6 hover:text-theme-1 border border-theme-3 hover:border-signature transition-all cursor-pointer shadow-lg"
                   >
                     <HiX className="w-6 h-6" />
                   </button>
@@ -266,7 +269,7 @@ const ProfileGallery = ({ images = [] }) => {
                     exit={{ scale: 0.9, opacity: 0 }}
                     transition={{ duration: 0.25, ease: 'easeOut' }}
                     onClick={(e) => e.stopPropagation()}
-                    className="relative max-w-4xl max-h-[85vh] rounded-2xl overflow-hidden border border-[#4DB6D6]/40 bg-[#104E6F]/30 shadow-2xl flex flex-col items-center"
+                    className="relative max-w-4xl max-h-[85vh] rounded-2xl overflow-hidden border border-theme-3/60 bg-theme-2/40 shadow-2xl flex flex-col items-center"
                   >
                     <img
                       src={selectedImage.src}
@@ -274,8 +277,8 @@ const ProfileGallery = ({ images = [] }) => {
                       className="max-w-full max-h-[75vh] object-contain rounded-t-xl"
                     />
                     {selectedImage.alt && (
-                      <div className="w-full px-5 py-3 bg-[#0B2A3D] border-t border-[#4DB6D6]/20 text-center">
-                        <p className="text-sm font-medium text-[#E6F6FF]">
+                      <div className="w-full px-5 py-3 bg-theme-1 border-t border-theme-3/40 text-center">
+                        <p className="text-sm font-medium text-theme-6">
                           {selectedImage.alt}
                         </p>
                       </div>

@@ -128,12 +128,12 @@ const Contact = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
           <span className="inline-block text-xs font-display text-theme-5 bg-theme-2 border border-theme-3 px-4 py-1.5 rounded-full uppercase tracking-[0.35em] mb-4">
             Get In Touch
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-theme-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-theme-6">
             Contact <span className="text-theme-4">Me</span>
           </h2>
           <div className="w-24 h-1 section-divider mx-auto mt-6 rounded-full" />
@@ -142,7 +142,7 @@ const Contact = () => {
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-5 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
           {/* Contact Form */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -150,7 +150,7 @@ const Contact = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="lg:col-span-3"
           >
-            <form onSubmit={handleSubmit} className="rounded-3xl p-8 sm:p-10 space-y-6 border border-theme-3 bg-theme-2 relative overflow-hidden group shadow-xl">
+            <form onSubmit={handleSubmit} className="rounded-3xl p-5 sm:p-8 lg:p-10 space-y-5 sm:space-y-6 border border-theme-3 bg-theme-2 relative overflow-hidden group shadow-xl">
               <div className="grid sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-theme-5 uppercase tracking-widest ml-1">Your Name</label>
@@ -228,14 +228,14 @@ const Contact = () => {
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.6 + i * 0.1 }}
                 whileHover={{ scale: 1.02, x: 6 }}
-                className="rounded-2xl p-6 flex items-center gap-5 group border border-theme-3 hover:border-signature/75 transition-all duration-300 bg-theme-2 shadow-md"
+                className="rounded-2xl p-4 sm:p-6 flex items-center gap-3.5 sm:gap-5 group border border-theme-3 hover:border-signature/75 transition-all duration-300 bg-theme-2 shadow-md min-w-0"
               >
-                <div className="p-4 rounded-xl bg-theme-3/35 text-theme-5 group-hover:bg-signature group-hover:text-theme-1 group-hover:border-signature transition-all border border-theme-3">
+                <div className="p-3 sm:p-4 rounded-xl bg-theme-3/35 text-theme-5 group-hover:bg-signature group-hover:text-theme-1 group-hover:border-signature transition-all border border-theme-3 flex-shrink-0">
                   {info.icon}
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <p className="text-[10px] text-theme-4 uppercase tracking-[0.2em] font-bold">{info.label}</p>
-                  <p className="text-sm text-theme-6 group-hover:text-signature font-medium mt-1 truncate transition-colors">{info.value}</p>
+                  <p className="text-xs sm:text-sm text-theme-6 group-hover:text-signature font-medium mt-1 truncate transition-colors">{info.value}</p>
                 </div>
               </motion.a>
             ))}
@@ -245,14 +245,14 @@ const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.9 }}
-              className="rounded-2xl p-6 flex items-center gap-5 border border-theme-3 bg-theme-2 shadow-md"
+              className="rounded-2xl p-4 sm:p-6 flex items-center gap-3.5 sm:gap-5 border border-theme-3 bg-theme-2 shadow-md min-w-0"
             >
-              <div className="p-4 rounded-xl bg-theme-3/35 text-theme-4 border border-theme-3">
+              <div className="p-3 sm:p-4 rounded-xl bg-theme-3/35 text-theme-4 border border-theme-3 flex-shrink-0">
                 <HiLocationMarker className="w-5 h-5" />
               </div>
-              <div>
+              <div className="min-w-0 flex-1">
                 <p className="text-[10px] text-theme-4 uppercase tracking-[0.2em] font-bold">Location</p>
-                <p className="text-sm text-theme-6 font-medium mt-1">India</p>
+                <p className="text-xs sm:text-sm text-theme-6 font-medium mt-1">India</p>
               </div>
             </motion.div>
           </motion.div>

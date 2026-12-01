@@ -109,19 +109,19 @@ const Skills = () => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={isInView ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-12 sm:mb-16"
         >
           <span className="inline-block text-xs font-display text-theme-5 bg-theme-2 border border-theme-3 px-4 py-1.5 rounded-full uppercase tracking-[0.35em] mb-4">
             Technical Stack
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-theme-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-theme-6">
             Core <span className="text-theme-4">Architecture</span>
           </h2>
           <div className="w-24 h-1 section-divider mx-auto mt-6 rounded-full" />
         </motion.div>
 
         {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
           {skillCategories.map((category, catIdx) => (
             <motion.div
               key={category.title}
@@ -129,19 +129,19 @@ const Skills = () => {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: catIdx * 0.08 }}
               whileHover={{ y: -6, transition: { duration: 0.25 } }}
-              className="rounded-2xl p-6 sm:p-7 border border-theme-3 hover:border-signature/75 bg-theme-2 flex flex-col justify-between transition-all duration-300 group shadow-md"
+              className="rounded-2xl p-5 sm:p-6 lg:p-7 border border-theme-3 hover:border-signature/75 bg-theme-2 flex flex-col justify-between transition-all duration-300 group shadow-md"
             >
               <div>
-                <div className="flex items-start justify-between mb-6 border-b border-theme-3/60 pb-4">
-                  <div>
-                    <h3 className={`text-xl font-bold font-heading ${category.color} group-hover:text-theme-6 transition-colors`}>
+                <div className="flex items-start justify-between gap-3 mb-5 sm:mb-6 border-b border-theme-3/60 pb-4">
+                  <div className="min-w-0 flex-1">
+                    <h3 className={`text-lg sm:text-xl font-bold font-heading ${category.color} group-hover:text-theme-6 transition-colors`}>
                       {category.title}
                     </h3>
                     <p className="text-[11px] text-theme-5 uppercase tracking-wider mt-1">
                       {category.subtitle}
                     </p>
                   </div>
-                  <div className="h-10 w-10 border border-theme-3 group-hover:border-signature group-hover:text-signature rounded-xl flex items-center justify-center bg-theme-3/30 group-hover:bg-theme-1 transition-colors">
+                  <div className="h-10 w-10 border border-theme-3 group-hover:border-signature group-hover:text-signature rounded-xl flex items-center justify-center bg-theme-3/30 group-hover:bg-theme-1 transition-colors flex-shrink-0">
                     {category.icon}
                   </div>
                 </div>

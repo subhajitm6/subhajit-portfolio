@@ -57,14 +57,14 @@ const Navbar = () => {
               whileHover={{ scale: 1.03 }}
               className="flex items-center gap-2"
             >
-              <span className="text-xl sm:text-2xl font-black font-heading tracking-tight text-theme-6">
+              <span className="text-lg sm:text-xl xl:text-2xl font-black font-heading tracking-tight text-theme-6">
                 SUBHAJIT<span className="text-signature" style={{ color: 'var(--signature-accent)' }}>.DEV</span>
               </span>
             </motion.div>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-2 xl:gap-4">
+          <div className="hidden lg:flex items-center gap-2 xl:gap-4 min-w-0">
             <div className="flex items-center gap-0.5 bg-theme-2 px-1.5 py-1 rounded-full border border-theme-3">
               {navLinks.map((link) => (
                 <Link
@@ -89,81 +89,84 @@ const Navbar = () => {
               smooth
               duration={500}
               offset={-75}
-              className="btn-signature text-[10px] xl:text-[11px] px-4 xl:px-5 py-2 rounded-full cursor-pointer whitespace-nowrap flex-shrink-0"
+              className="btn-signature text-[10px] xl:text-[11px] !px-3.5 xl:!px-5 !py-2 rounded-full cursor-pointer whitespace-nowrap flex-shrink-0"
             >
               SIGNAL ME
             </Link>
           </div>
 
           {/* Mobile & Tablet Controls */}
-          <div className="lg:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-2 flex-shrink-0">
             <ThemeSelector onOpen={() => setMobileOpen(false)} />
 
             <button
+              type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
               className="p-2 text-2xl text-theme-6 hover:text-theme-5 transition-colors bg-theme-2 hover:bg-theme-3/50 rounded-xl border border-theme-3 hover:border-theme-4 cursor-pointer"
               aria-label="Toggle navigation menu"
+              aria-expanded={mobileOpen}
             >
               {mobileOpen ? <HiX /> : <HiMenuAlt3 />}
             </button>
           </div>
         </div>
 
-        {/* Mobile Menu Backdrop & Drawer */}
+        {/* Mobile Menu Card */}
         <AnimatePresence>
           {mobileOpen && (
-            <>
-              {/* Dimmed backdrop to close when clicking outside */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                onClick={() => setMobileOpen(false)}
-                className="fixed inset-0 top-[65px] bg-theme-1/80 backdrop-blur-sm z-[75] lg:hidden"
-              />
-
-              {/* Menu Card */}
-              <motion.div
-                initial={{ opacity: 0, y: -15, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -15, scale: 0.95 }}
-                transition={{ duration: 0.2 }}
-                className="absolute top-full left-4 right-4 mt-2 bg-theme-2 rounded-2xl border border-theme-3 shadow-2xl overflow-hidden z-[80] lg:hidden p-4"
-              >
-                <div className="flex flex-col gap-1 max-h-[70vh] overflow-y-auto">
-                  {navLinks.map((link) => (
-                    <Link
-                      key={link.name}
-                      to={link.to}
-                      smooth
-                      duration={500}
-                      offset={-75}
-                      onClick={() => setMobileOpen(false)}
-                      activeClass="!bg-theme-1 !text-signature border-l-4 border-signature"
-                      spy
-                      className="px-4 py-3 text-xs font-bold text-theme-5 hover:text-signature hover:bg-theme-3/45 rounded-xl cursor-pointer transition-all uppercase tracking-wider"
-                    >
-                      {link.name}
-                    </Link>
-                  ))}
-                  <div className="pt-2 mt-2 border-t border-theme-3/70">
-                    <Link
-                      to="contact"
-                      smooth
-                      duration={500}
-                      offset={-75}
-                      onClick={() => setMobileOpen(false)}
-                      className="btn-signature w-full py-3 text-center text-xs font-bold uppercase tracking-wider rounded-xl block"
-                    >
-                      SIGNAL ME
-                    </Link>
-                  </div>
+            <motion.div
+              initial={{ opacity: 0, y: -15, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -15, scale: 0.95 }}
+              transition={{ duration: 0.2 }}
+              className="absolute top-full left-4 right-4 mt-2 bg-theme-2 rounded-2xl border border-theme-3 shadow-2xl overflow-hidden z-[85] lg:hidden p-4"
+            >
+              <div className="flex flex-col gap-1 max-h-[calc(100dvh-6rem)] overflow-y-auto">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.name}
+                    to={link.to}
+                    smooth
+                    duration={500}
+                    offset={-75}
+                    onClick={() => setMobileOpen(false)}
+                    activeClass="!bg-theme-1 !text-signature border-l-4 border-signature"
+                    spy
+                    className="px-4 py-3 text-xs font-bold text-theme-5 hover:text-signature hover:bg-theme-3/45 rounded-xl cursor-pointer transition-all uppercase tracking-wider"
+                  >
+                    {link.name}
+                  </Link>
+                ))}
+                <div className="pt-2 mt-2 border-t border-theme-3/70">
+                  <Link
+                    to="contact"
+                    smooth
+                    duration={500}
+                    offset={-75}
+                    onClick={() => setMobileOpen(false)}
+                    className="btn-signature w-full py-3 text-center text-xs font-bold uppercase tracking-wider rounded-xl block"
+                  >
+                    SIGNAL ME
+                  </Link>
                 </div>
-              </motion.div>
-            </>
+              </div>
+            </motion.div>
           )}
         </AnimatePresence>
       </motion.nav>
+
+      {/* Dimmed backdrop rendered outside backdrop-blur nav so fixed inset-0 covers full viewport */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setMobileOpen(false)}
+            className="fixed inset-0 bg-theme-1/80 backdrop-blur-sm z-[75] lg:hidden"
+          />
+        )}
+      </AnimatePresence>
     </>
   );
 };

@@ -10,13 +10,23 @@ const AbstractBackground = () => {
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
+    // Only attach pointer parallax on devices with a fine mouse pointer and when reduced motion is not requested
+    const hasFinePointer =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!hasFinePointer || prefersReducedMotion) return undefined;
+
     const handleMouseMove = (e) => {
       const x = (e.clientX / window.innerWidth - 0.5) * 2;
       const y = (e.clientY / window.innerHeight - 0.5) * 2;
       setMousePos({ x, y });
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
@@ -29,7 +39,7 @@ const AbstractBackground = () => {
       <div className="absolute inset-0 opacity-40 bg-web" />
 
       {/* Vertical Continuous Side Laser Guide Lines */}
-      <div className="absolute left-[4%] top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-theme-3/45 to-transparent">
+      <div className="hidden sm:block absolute left-[4%] top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-theme-3/45 to-transparent">
         <motion.div
           animate={{ y: ['0%', '100%'] }}
           transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
@@ -37,7 +47,7 @@ const AbstractBackground = () => {
         />
       </div>
 
-      <div className="absolute right-[4%] top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-theme-3/45 to-transparent">
+      <div className="hidden sm:block absolute right-[4%] top-0 bottom-0 w-[1px] bg-gradient-to-b from-transparent via-theme-3/45 to-transparent">
         <motion.div
           animate={{ y: ['100%', '0%'] }}
           transition={{ duration: 18, repeat: Infinity, ease: 'linear', delay: 2 }}
@@ -59,7 +69,7 @@ const AbstractBackground = () => {
           x: { type: 'spring', damping: 25 },
           y: { type: 'spring', damping: 25 },
         }}
-        className="absolute top-[3%] left-[3%] sm:left-[5%] w-48 h-48 opacity-50 text-theme-4"
+        className="hidden md:block absolute top-[3%] left-[3%] sm:left-[5%] w-48 h-48 opacity-50 text-theme-4"
       >
         <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1.2">
           <circle cx="50" cy="50" r="46" strokeDasharray="4 6" />
@@ -71,7 +81,7 @@ const AbstractBackground = () => {
         </svg>
       </motion.div>
 
-      <div className="absolute top-[2%] right-[-5%] w-[45vw] h-[45vw] max-w-[650px] max-h-[650px] bg-theme-2/40 blur-[120px] rounded-full" />
+      <div className="hidden md:block absolute top-[2%] right-[-5%] w-[45vw] h-[45vw] max-w-[650px] max-h-[650px] bg-theme-2/40 blur-[120px] rounded-full" />
 
       <motion.div
         animate={{
@@ -84,7 +94,7 @@ const AbstractBackground = () => {
           x: { type: 'spring', damping: 25 },
           y: { type: 'spring', damping: 25 },
         }}
-        className="absolute top-[8%] right-[8%] w-14 h-14 border-2 border-theme-4 rounded-md flex items-center justify-center opacity-60"
+        className="hidden md:flex absolute top-[8%] right-[8%] w-14 h-14 border-2 border-theme-4 rounded-md items-center justify-center opacity-60"
       >
         <div className="w-3 h-3 bg-theme-5 rounded-sm" />
       </motion.div>
@@ -93,7 +103,7 @@ const AbstractBackground = () => {
       <motion.div
         animate={{ y: [0, 12, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-[12%] left-[48%] -translate-x-1/2 flex flex-col items-center gap-1.5 opacity-45 text-theme-4"
+        className="hidden md:flex absolute top-[12%] left-[48%] -translate-x-1/2 flex-col items-center gap-1.5 opacity-45 text-theme-4"
       >
         <div className="w-[1px] h-12 bg-gradient-to-b from-theme-4 to-transparent" />
         <span className="text-[9px] font-mono tracking-widest text-theme-5">SYS.01</span>
@@ -138,7 +148,7 @@ const AbstractBackground = () => {
         </svg>
       </motion.div>
 
-      <div className="absolute top-[22%] left-[45%] w-[40vw] h-[40vw] max-w-[550px] max-h-[550px] bg-theme-2/35 blur-[130px] rounded-full" />
+      <div className="hidden md:block absolute top-[22%] left-[45%] w-[40vw] h-[40vw] max-w-[550px] max-h-[550px] bg-theme-2/35 blur-[130px] rounded-full" />
 
       {/* Micro Matrix Grid (About Right) */}
       <motion.div
@@ -243,7 +253,7 @@ const AbstractBackground = () => {
       {/* ============================================================ */}
       {/* 4. EXPERIENCE REGION (~ 49% - 63%)                           */}
       {/* ============================================================ */}
-      <div className="absolute top-[51%] left-[-8%] w-[45vw] h-[45vw] max-w-[650px] max-h-[650px] bg-theme-2/40 blur-[120px] rounded-full" />
+      <div className="hidden md:block absolute top-[51%] left-[-8%] w-[45vw] h-[45vw] max-w-[650px] max-h-[650px] bg-theme-2/40 blur-[120px] rounded-full" />
 
       {/* Nested Geometric Rotating Diamond (Experience Left) */}
       <motion.div
@@ -294,7 +304,7 @@ const AbstractBackground = () => {
       {/* ============================================================ */}
       {/* 5. PROJECTS REGION (~ 66% - 79%)                             */}
       {/* ============================================================ */}
-      <div className="absolute top-[67%] right-[-5%] w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] bg-theme-2/35 blur-[130px] rounded-full" />
+      <div className="hidden md:block absolute top-[67%] right-[-5%] w-[40vw] h-[40vw] max-w-[600px] max-h-[600px] bg-theme-2/35 blur-[130px] rounded-full" />
 
       {/* Large Rotating Telemetry Ring (Projects Left) */}
       <motion.div
@@ -400,7 +410,7 @@ const AbstractBackground = () => {
       {/* ============================================================ */}
       {/* 7. CONTACT & FOOTER REGION (~ 91% - 100%)                    */}
       {/* ============================================================ */}
-      <div className="absolute bottom-[3%] left-[-5%] w-[45vw] h-[45vw] max-w-[650px] max-h-[650px] bg-theme-2/40 blur-[120px] rounded-full" />
+      <div className="hidden md:block absolute bottom-[3%] left-[-5%] w-[45vw] h-[45vw] max-w-[650px] max-h-[650px] bg-theme-2/40 blur-[120px] rounded-full" />
 
       {/* Pre-Contact Target Scope (Left) */}
       <motion.div

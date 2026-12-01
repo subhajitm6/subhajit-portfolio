@@ -75,12 +75,12 @@ const Experience = () => {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-20"
+          className="text-center mb-12 sm:mb-20"
         >
           <span className="inline-block text-xs font-display text-theme-5 bg-theme-2 border border-theme-3 px-4 py-1.5 rounded-full uppercase tracking-[0.35em] mb-4">
             Career History
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-theme-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-theme-6">
             Professional <span className="text-theme-4">Journey</span>
           </h2>
           <div className="w-24 h-1 section-divider mx-auto mt-6 rounded-full" />
@@ -89,9 +89,9 @@ const Experience = () => {
         {/* Timeline container */}
         <div className="relative">
           {/* Central Line */}
-          <div className="absolute left-[20px] md:left-1/2 top-0 bottom-0 w-[2px] md:-translate-x-[1px] bg-gradient-to-b from-theme-3 via-theme-4 to-theme-3" />
+          <div className="absolute left-[16px] sm:left-[20px] md:left-1/2 top-0 bottom-0 w-[2px] md:-translate-x-[1px] bg-gradient-to-b from-theme-3 via-theme-4 to-theme-3" />
 
-          <div className="space-y-16">
+          <div className="space-y-10 sm:space-y-14 md:space-y-16">
             {experiences.map((exp, i) => (
               <motion.div
                 key={exp.company}
@@ -103,19 +103,19 @@ const Experience = () => {
                 }`}
               >
                 {/* Timeline Node */}
-                <div className="absolute left-[20px] md:left-1/2 top-0 -translate-x-1/2 flex items-center justify-center z-20">
-                  <div className="w-10 h-10 rounded-full border-2 border-signature bg-theme-1 flex items-center justify-center p-2 shadow-sm">
+                <div className="absolute left-[16px] sm:left-[20px] md:left-1/2 top-0 -translate-x-1/2 flex items-center justify-center z-20">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-signature bg-theme-1 flex items-center justify-center p-1.5 sm:p-2 shadow-sm">
                     <HiBriefcase className="text-signature w-full h-full" />
                   </div>
                 </div>
 
                 {/* Content Card */}
-                <div className={`w-full md:w-[45%] ml-12 md:ml-0 mt-2 md:mt-0`}>
-                  <div className="rounded-2xl p-6 sm:p-8 border border-theme-3 hover:border-signature/75 shadow-lg relative group bg-theme-2 transition-colors duration-300">
+                <div className="w-auto md:w-[45%] ml-10 sm:ml-12 md:ml-0 mt-1 md:mt-0">
+                  <div className="rounded-2xl p-4 sm:p-6 lg:p-8 border border-theme-3 hover:border-signature/75 shadow-lg relative group bg-theme-2 transition-colors duration-300">
                     {/* Role & Company */}
                     <div className="mb-4">
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <h3 className="text-xl font-bold text-theme-6 group-hover:text-theme-5 font-heading transition-colors">{exp.role}</h3>
+                      <div className="flex flex-wrap items-start sm:items-center justify-between gap-2 mb-2">
+                        <h3 className="text-lg sm:text-xl font-bold text-theme-6 group-hover:text-theme-5 font-heading transition-colors">{exp.role}</h3>
                         <span
                           className="text-[10px] font-display px-2.5 py-1 rounded-full border font-semibold whitespace-nowrap text-signature bg-theme-1 border-signature/60"
                           style={{ color: 'var(--signature-accent, #1EFFA2)' }}
@@ -123,13 +123,13 @@ const Experience = () => {
                            {exp.period}
                         </span>
                       </div>
-                      <p className="text-theme-4 font-bold text-sm tracking-widest uppercase">{exp.company}</p>
+                      <p className="text-theme-4 font-bold text-xs sm:text-sm tracking-widest uppercase">{exp.company}</p>
                     </div>
 
                     {/* Location */}
                     <div className="flex items-center gap-2 text-theme-5 text-xs mb-4">
-                      <HiLocationMarker className="text-signature" />
-                      {exp.location}
+                      <HiLocationMarker className="text-signature flex-shrink-0" />
+                      <span>{exp.location}</span>
                     </div>
 
                     {exp.summary && (
@@ -140,9 +140,9 @@ const Experience = () => {
 
                     {/* Projects under this experience */}
                     {exp.projects && exp.projects.length > 0 && (
-                      <div className="space-y-5 mb-6">
+                      <div className="space-y-4 sm:space-y-5 mb-6">
                         {exp.projects.map((proj, pIdx) => (
-                          <div key={pIdx} className="bg-theme-1 p-4 rounded-xl border border-theme-3/80 hover:border-theme-4/70 transition-colors">
+                          <div key={pIdx} className="bg-theme-1 p-3.5 sm:p-4 rounded-xl border border-theme-3/80 hover:border-theme-4/70 transition-colors">
                             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                               <h4 className="text-sm font-bold text-theme-6 font-heading">
                                 {proj.name}

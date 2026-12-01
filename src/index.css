@@ -116,7 +116,7 @@
 
   /* Signature CTA button using shared #1EFFA2 accent and active theme dark contrast */
   .btn-signature {
-    @apply relative px-8 py-3 rounded-md font-semibold text-sm tracking-wider uppercase transition-all duration-200;
+    @apply relative px-5 sm:px-8 py-3 rounded-md font-semibold text-sm tracking-wider uppercase transition-all duration-200;
     background: var(--signature-accent);
     color: var(--theme-c1);
     border: 1px solid var(--signature-accent);
@@ -136,7 +136,7 @@
 
   /* Theme-accent primary button (for cards/secondary CTAs so not every button is green) */
   .btn-primary {
-    @apply relative px-8 py-3 rounded-md font-semibold text-sm tracking-wider uppercase transition-all duration-200;
+    @apply relative px-5 sm:px-8 py-3 rounded-md font-semibold text-sm tracking-wider uppercase transition-all duration-200;
     background: var(--theme-c4);
     color: var(--theme-on-accent);
     border: 1px solid var(--theme-c4);
@@ -150,7 +150,7 @@
   }
 
   .btn-outline {
-    @apply relative px-8 py-3 rounded-md font-semibold text-sm tracking-wider uppercase transition-all duration-200;
+    @apply relative px-5 sm:px-8 py-3 rounded-md font-semibold text-sm tracking-wider uppercase transition-all duration-200;
     border: 1px solid var(--theme-c3);
     color: var(--theme-c5);
     background: rgb(var(--theme-c2-rgb) / 0.45);
@@ -163,7 +163,7 @@
   }
 
   .section-padding {
-    @apply py-24 md:py-32 px-4 sm:px-6 lg:px-8;
+    @apply py-16 sm:py-24 md:py-28 lg:py-32 px-4 sm:px-6 lg:px-8;
   }
 }
 
@@ -247,5 +247,13 @@ section:not(:last-child)::after {
   }
   .border-signature {
     border-color: var(--signature-accent, #1EFFA2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blink-dot,
+  .typing-cursor::after,
+  .click-pulse {
+    animation: none !important;
   }
 }

@@ -50,7 +50,7 @@ const ThemeSelector = ({ onOpen }) => {
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-label={`Select color theme (current: ${currentTheme.name})`}
-        className={`flex items-center gap-1.5 sm:gap-2 px-3 py-2 rounded-full border transition-all duration-200 cursor-pointer text-[10px] xl:text-[11px] font-bold uppercase tracking-wider font-display whitespace-nowrap ${
+        className={`flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-full border transition-all duration-200 cursor-pointer text-[10px] xl:text-[11px] font-bold uppercase tracking-wider font-display whitespace-nowrap ${
           isOpen
             ? 'bg-theme-3/50 border-theme-4 text-theme-6'
             : 'bg-theme-2 hover:bg-theme-3/40 border-theme-3 hover:border-theme-4 text-theme-5 hover:text-theme-6'
@@ -78,7 +78,7 @@ const ThemeSelector = ({ onOpen }) => {
             transition={{ duration: 0.18, ease: 'easeOut' }}
             role="listbox"
             aria-label="Color themes"
-            className="absolute right-0 mt-3 w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-2xl bg-theme-1/95 backdrop-blur-xl border border-theme-3 shadow-2xl overflow-hidden z-[95]"
+            className="fixed sm:absolute right-4 sm:right-0 top-[68px] sm:top-auto sm:mt-3 w-[calc(100vw-2rem)] sm:w-80 rounded-2xl bg-theme-1/95 backdrop-blur-xl border border-theme-3 shadow-2xl overflow-hidden z-[95]"
           >
             {/* Header */}
             <div className="px-4 py-3 border-b border-theme-3/80 bg-theme-2 flex items-center justify-between">

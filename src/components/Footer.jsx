@@ -11,10 +11,10 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8">
           {/* Logo */}
           <div className="text-center md:text-left group">
-            <span className="text-2xl font-bold font-heading text-theme-6 tracking-widest group-hover:text-theme-5 transition-colors">
+            <span className="text-xl sm:text-2xl font-bold font-heading text-theme-6 tracking-widest group-hover:text-theme-5 transition-colors">
               SUBHAJIT<span className="text-signature" style={{ color: 'var(--signature-accent)' }}>.DEV</span>
             </span>
-            <p className="text-[10px] uppercase tracking-[0.4em] font-bold text-theme-5 mt-2 flex items-center justify-center md:justify-start gap-2">
+            <p className="text-[10px] uppercase tracking-[0.22em] sm:tracking-[0.4em] font-bold text-theme-5 mt-2 flex items-center justify-center md:justify-start gap-2">
               <span
                 className="w-2 h-2 rounded-full bg-signature blink-dot flex-shrink-0"
                 style={{ backgroundColor: 'var(--signature-accent, #1EFFA2)' }}
@@ -24,7 +24,7 @@ const Footer = () => {
           </div>
 
           {/* Social Links */}
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             {[
               { icon: <FaGithub />, href: 'https://github.com/subhajitm6', label: 'GitHub', color: 'hover:text-signature hover:border-signature hover:bg-theme-1' },
               { icon: <FaLinkedinIn />, href: 'https://www.linkedin.com/in/subhajit-manna-1608651a9/', label: 'LinkedIn', color: 'hover:text-signature hover:border-signature hover:bg-theme-1' },
@@ -38,7 +38,7 @@ const Footer = () => {
                 target={s.href.startsWith('http') || s.href.startsWith('mailto') ? '_blank' : '_self'}
                 rel={s.href.startsWith('http') || s.href.startsWith('mailto') ? 'noopener noreferrer' : ''}
                 aria-label={s.label}
-                className={`w-12 h-12 rounded-xl flex items-center justify-center text-theme-5 border border-theme-3 bg-theme-2 transition-all duration-300 hover:-translate-y-2 shadow-lg ${s.color}`}
+                className={`w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-theme-5 border border-theme-3 bg-theme-2 transition-all duration-300 hover:-translate-y-2 shadow-lg ${s.color}`}
               >
                 {s.isImage ? (
                   <img src={s.icon} alt={s.label} className="w-7 h-7 object-contain rounded" />

@@ -34,7 +34,7 @@ const Education = () => {
           <span className="inline-block text-xs font-display text-theme-5 bg-theme-2 border border-theme-3 px-4 py-1.5 rounded-full uppercase tracking-[0.35em] mb-4">
             Academic Foundation
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-theme-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-theme-6">
             Formal <span className="text-theme-4">Education</span>
           </h2>
           <div className="w-24 h-1 section-divider mx-auto mt-6 rounded-full" />
@@ -49,18 +49,18 @@ const Education = () => {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: idx * 0.2 }}
               whileHover={{ scale: 1.01 }}
-              className="rounded-2xl p-7 sm:p-9 border border-theme-3 hover:border-signature/75 transition-all relative group bg-theme-2 shadow-lg"
+              className="rounded-2xl p-5 sm:p-7 md:p-9 border border-theme-3 hover:border-signature/75 transition-all relative group bg-theme-2 shadow-lg"
             >
               <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-4">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-theme-3/40 border border-theme-4/60 group-hover:bg-signature group-hover:text-theme-1 group-hover:border-signature flex items-center justify-center flex-shrink-0 text-theme-5 text-2xl transition-colors">
+                <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-theme-3/40 border border-theme-4/60 group-hover:bg-signature group-hover:text-theme-1 group-hover:border-signature flex items-center justify-center flex-shrink-0 text-theme-5 text-xl sm:text-2xl transition-colors">
                     <HiAcademicCap />
                   </div>
-                  <div>
-                    <h3 className="text-xl sm:text-2xl font-bold font-heading text-theme-6 group-hover:text-signature transition-colors">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold font-heading text-theme-6 group-hover:text-signature transition-colors">
                       {edu.degree}
                     </h3>
-                    <p className="text-sm font-medium text-theme-5 mt-1">
+                    <p className="text-xs sm:text-sm font-medium text-theme-5 mt-1">
                       {edu.institution}
                     </p>
                     <p className="text-xs text-theme-4 font-semibold mt-0.5">
@@ -69,7 +69,7 @@ const Education = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-row md:flex-col items-start md:items-end justify-between gap-2 border-t md:border-t-0 pt-3 md:pt-0 border-theme-3/50 flex-shrink-0">
+                <div className="flex flex-row flex-wrap md:flex-col items-center md:items-end justify-between gap-2 border-t md:border-t-0 pt-3 md:pt-0 border-theme-3/50 flex-shrink-0 w-full md:w-auto">
                   <span className="inline-flex items-center gap-1.5 text-xs font-mono text-theme-5 bg-theme-1 px-3 py-1 rounded-full border border-theme-3 whitespace-nowrap">
                     <HiCalendar className="text-theme-4 flex-shrink-0" />
                     {edu.duration}

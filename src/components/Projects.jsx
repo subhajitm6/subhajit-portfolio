@@ -171,7 +171,7 @@ const ProjectCard = ({ project, i, isInView }) => {
     >
       <div className="rounded-3xl overflow-hidden border border-theme-3 group-hover:border-signature/75 bg-theme-2 h-full flex flex-col shadow-md group-hover:shadow-xl transition-all duration-300">
         {/* Card Header Area */}
-        <div className="h-40 bg-gradient-to-br from-theme-1 via-theme-1 to-theme-2 relative overflow-hidden flex items-center justify-center p-6 border-b border-theme-3 group-hover:border-signature/60 transition-colors">
+        <div className="h-32 sm:h-40 bg-gradient-to-br from-theme-1 via-theme-1 to-theme-2 relative overflow-hidden flex items-center justify-center p-5 sm:p-6 border-b border-theme-3 group-hover:border-signature/60 transition-colors">
           {/* Subtle geometric line pattern inside card header */}
           <div className="absolute inset-0 bg-web opacity-20 pointer-events-none" />
           
@@ -185,10 +185,10 @@ const ProjectCard = ({ project, i, isInView }) => {
         </div>
 
         {/* Card Content */}
-        <div className="p-7 flex-1 flex flex-col justify-between">
+        <div className="p-5 sm:p-7 flex-1 flex flex-col justify-between">
             <div>
               <div className="mb-3">
-                <h3 className="text-xl font-bold text-theme-6 font-heading group-hover:text-signature transition-colors">
+                <h3 className="text-lg sm:text-xl font-bold text-theme-6 font-heading group-hover:text-signature transition-colors">
                   {project.title}
                 </h3>
                 <p className={`text-[11px] font-display tracking-widest uppercase mt-1 ${project.accentColor}`}>
@@ -238,16 +238,16 @@ const ProjectCard = ({ project, i, isInView }) => {
 
             {/* Actions: only render valid links */}
             {hasLinks ? (
-              <div className="flex gap-3 pt-3 border-t border-theme-3/50">
+              <div className="flex flex-wrap gap-3 pt-3 border-t border-theme-3/50">
                 {project.liveUrl && (
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 btn-primary py-2 text-[11px] text-center flex items-center justify-center gap-1.5"
+                    className="flex-1 min-w-[110px] btn-primary !px-3 sm:!px-5 !py-2.5 text-[11px] text-center flex items-center justify-center gap-1.5"
                   >
-                    <HiExternalLink className="w-3.5 h-3.5" />
-                    LIVE DEMO
+                    <HiExternalLink className="w-3.5 h-3.5 flex-shrink-0" />
+                    <span>LIVE DEMO</span>
                   </a>
                 )}
                 {project.githubUrl && (
@@ -255,15 +255,15 @@ const ProjectCard = ({ project, i, isInView }) => {
                     href={project.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 btn-outline py-2 text-[11px] text-center flex items-center justify-center gap-1.5"
+                    className="flex-1 min-w-[110px] btn-outline !px-3 sm:!px-5 !py-2.5 text-[11px] text-center flex items-center justify-center gap-1.5"
                   >
-                    <HiCode className="w-3.5 h-3.5" />
-                    SOURCE
+                    <HiCode className="w-3.5 h-3.5 flex-shrink-0" />
+                    <span>SOURCE</span>
                   </a>
                 )}
               </div>
             ) : (
-              <div className="pt-3 border-t border-theme-3/50 flex items-center justify-between text-[11px] text-theme-5">
+              <div className="pt-3 border-t border-theme-3/50 flex flex-wrap items-center justify-between gap-2 text-[11px] text-theme-5">
                 <span className="italic flex items-center gap-2">
                   <span
                     className="w-2 h-2 rounded-full bg-signature blink-dot flex-shrink-0"
@@ -297,19 +297,19 @@ const Projects = () => {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={isInView ? { opacity: 1, scale: 1 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-20"
+          className="text-center mb-12 sm:mb-20"
         >
           <span className="inline-block text-xs font-display text-theme-5 bg-theme-2 border border-theme-3 px-4 py-1.5 rounded-full uppercase tracking-[0.35em] mb-4">
             Portfolio Showcase
           </span>
-          <h2 className="text-4xl md:text-6xl font-bold font-heading text-theme-6">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold font-heading text-theme-6">
             Featured <span className="text-theme-4">Projects</span>
           </h2>
           <div className="w-24 h-1 section-divider mx-auto mt-6 rounded-full" />
         </motion.div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-10">
           {projects.map((project, i) => (
             <ProjectCard key={project.title} project={project} i={i} isInView={isInView} />
           ))}

@@ -3,7 +3,7 @@ export const DEFAULT_THEME_ID = 'arctic-ice';
 export const SIGNATURE_ACCENT = '#1EFFA2';
 
 /**
- * 10 Predefined 6-color themes.
+ * 11 Predefined 6-color themes.
  * Color role order per theme:
  * [0] c1: Main page background and darkest base
  * [1] c2: Secondary background, navbar, cards and panels
@@ -62,6 +62,11 @@ export const THEMES = [
     id: 'burn-copper',
     name: 'Burn Copper',
     colors: ['#3B1F0E', '#6A2E14', '#A14E22', '#D2693C', '#E8A067', '#FCE9D8'],
+  },
+  {
+    id: 'chrome-storm',
+    name: 'Chrome Storm',
+    colors: ['#101316', '#282D32', '#505361', '#858F99', '#C1CAD2', '#F1F4F6'],
   },
 ];
 

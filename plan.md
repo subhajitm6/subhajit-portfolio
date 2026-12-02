@@ -1,207 +1,98 @@
-# Complete Responsive UI Audit and Fix — Desktop, Tablet and Mobile
+# Add an 11th Theme — Chrome Storm
 
-Perform a comprehensive responsive design audit of my existing portfolio website: https://subhajit-portfolio-dzv6.onrender.com/
+Update the existing portfolio theme switcher by adding one new theme named **Chrome Storm**.
 
-Inspect the entire website on desktop, tablet and mobile screen sizes. Identify and fix all responsive layout issues, visual bugs, overflow problems, broken interactions and inconsistent styling.
+Do not modify, remove or rename any of the existing 10 themes. This must be an additional 11th theme that integrates seamlessly with the existing global theme system.
 
-**Do not rebuild the website or change its design concept. Focus on identifying actual problems and fixing them.**
+## 1. New Theme: Chrome Storm
 
-## 1. Test Across Different Screen Sizes
+Use these six HEX colors exactly as provided:
 
-Test and optimize the website across the following viewport sizes:
+| Color | HEX | Usage |
+|---|---|---|
+| Deep Charcoal | `#101316` | Main website background |
+| Dark Graphite | `#282D32` | Navbar, cards and secondary surfaces |
+| Slate Gray | `#505361` | Borders, panels and structural accents |
+| Steel Gray | `#858F99` | Secondary accents, icons and supporting text |
+| Silver | `#C1CAD2` | Highlights, subtitles and secondary text |
+| Chrome White | `#F1F4F6` | Main headings and primary text |
 
-- **Small mobile:** 320px – 375px
-- **Standard mobile:** 376px – 430px
-- **Large mobile:** 431px – 767px
-- **Tablet:** 768px – 1024px
-- **Small laptop:** 1025px – 1366px
-- **Desktop:** 1367px – 1600px
-- **Large desktop:** 1601px and above
+## 2. Theme Design Direction
 
-Do not simply scale down the desktop design. Make sure the layout adapts naturally and remains usable at each breakpoint.
+Create a premium monochromatic metallic aesthetic inspired by chrome, brushed steel and graphite.
 
-## 2. Check Every Section
+The overall appearance should feel:
 
-Inspect every section and component individually:
+- Sophisticated and professional.
+- Minimalist and modern.
+- Premium and refined.
+- Deep charcoal with layered graphite surfaces.
+- Balanced silver and steel-gray accents.
+- Clean typography with strong contrast.
 
-- Navbar and mobile navigation menu
-- Hero section
-- Profile image and surrounding decorations
-- Heading sizes and text wrapping
-- About section
-- Skills and technology badges
-- Experience and timeline
-- Projects and project cards
-- Education
-- Certifications
-- Contact section and form
-- Footer
-- Photo gallery preview
-- Floating gallery overlay and masonry layout
-- Lightbox
-- Theme selector dropdown
-- All buttons, links, icons and interactive elements
-- Custom cursor
-- Scroll animations and background decorations
+Avoid excessive metallic gradients, shiny chrome effects, neon styling, glowing borders and distracting visual effects.
 
-## 3. Fix Layout and Responsiveness Issues
+## 3. Global Theme Integration
 
-Identify and fix issues such as:
+When Chrome Storm is selected, apply its six colors across the entire portfolio:
 
-- Horizontal scrolling on mobile.
-- Content overflowing beyond the viewport.
-- Overlapping sections, cards, text, images or buttons.
-- Incorrect margins, paddings, gaps or alignment.
-- Unbalanced spacing between sections.
-- Cards that are too wide or too narrow.
-- Images that stretch, distort or get cropped incorrectly.
-- Text that gets clipped or overlaps.
-- Heading sizes that are excessively large or small.
-- Broken grid layouts.
-- Flexbox wrapping issues.
-- Incorrect positioning of absolute or fixed elements.
-- Unusable buttons or links on mobile.
-- Excessively tall or short sections.
-- Unnecessary empty spaces.
-- Layouts that look awkward on tablets.
-- Content that is difficult to read on small screens.
+- Navbar and navigation links.
+- Hero section and profile image frame.
+- Headings and highlighted text.
+- About section.
+- Skills and technology badges.
+- Experience and timeline.
+- Project cards and buttons.
+- Education and certifications.
+- Contact section and forms.
+- Footer.
+- Photo gallery and lightbox.
+- Dropdowns and floating overlays.
+- Background decorations, borders and dividers.
+- Hover, active and focus states.
+- Scrollbars and interactive elements.
 
-## 4. Navbar and Navigation
+Use the existing centralized CSS variables and global theme architecture. Do not hardcode colors separately in individual components.
 
-- Ensure the navbar works properly on desktop, tablet and mobile.
-- Prevent navbar items from overlapping or overflowing.
-- Ensure the theme dropdown remains accessible and usable.
-- Implement or fix the mobile navigation menu if necessary.
-- Ensure menu items are properly spaced and clickable.
-- Close the mobile menu appropriately after navigation.
-- Ensure navbar positioning and height are appropriate for each screen.
-- Prevent dropdown menus from being clipped by the viewport.
+## 4. Theme Selector Update
 
-## 5. Hero Section
+- Add Chrome Storm as the 11th option in the existing navbar theme dropdown.
+- Display its name and a preview of all six colors.
+- Ensure its selection indicator works correctly.
+- Preserve the existing dropdown design and functionality.
+- Ensure the new option works on desktop, tablet and mobile.
 
-- Ensure the hero layout adapts naturally to mobile and tablet.
-- Properly reposition the profile image and text.
-- Prevent text and image overlap.
-- Adjust heading sizes responsively.
-- Ensure CTA buttons remain accessible and properly aligned.
-- Ensure decorative elements do not cause overflow.
-- Maintain a visually balanced composition across all screen sizes.
+## 5. Signature Accent Compatibility
 
-## 6. Cards, Grids and Sections
+Keep the existing shared signature accent `#1EFFA2`.
 
-- Adjust project, skill, experience and certification layouts for different screen sizes.
-- Ensure grids transition appropriately between columns.
-- Avoid overly cramped cards on mobile.
-- Maintain consistent card spacing.
-- Ensure text and images fit correctly within cards.
-- Make cards visually balanced across tablet and desktop.
-- Avoid unnecessary fixed widths that break responsive layouts.
+Use it selectively for:
+- Primary CTA buttons.
+- Important highlighted words.
+- Interactive hover states.
+- Timeline points.
+- Active navigation indicators.
+- Cursor details and selected icons.
 
-## 7. Photo Gallery and Lightbox
+Maintain a restrained balance between the monochromatic Chrome Storm palette and the mint signature accent. Do not allow the mint accent to overpower the graphite and silver theme.
 
-- Ensure the initial three-image gallery preview adapts properly to all screen sizes.
-- Ensure the floating gallery overlay fits within the viewport.
-- Adjust the irregular masonry grid for desktop, tablet and mobile.
-- Prevent images from overflowing or distorting.
-- Ensure gallery scrolling works correctly.
-- Ensure the close button remains accessible.
-- Ensure the lightbox image fits within the screen.
-- Prevent background scrolling while the gallery is open.
-- Make all gallery interactions usable on touch devices.
+## 6. Persistence and Verification
 
-## 8. Theme Switcher and All 10 Themes
+- Ensure Chrome Storm can be saved as the visitor's selected theme in localStorage.
+- Restore it correctly after refreshing the page.
+- Ensure switching between Chrome Storm and the other 10 themes works instantly without reloading.
+- Test every section and interactive component.
+- Verify that no colors from the previously selected theme remain after switching.
+- Ensure responsive behavior remains correct across mobile, tablet and desktop.
 
-Test responsive behavior and visual consistency across all 10 themes:
+## Strict Implementation Requirements
 
-- Midnight Emerald
-- Sunset Coral
-- Arctic Ice
-- Royal Sapphire
-- Champagne Gold
-- Dusty Rose
-- Cyber Lime
-- Teal Ocean
-- Amethyst
-- Burn Copper
+- Keep all existing 10 themes unchanged.
+- Add Chrome Storm as theme number 11.
+- Do not change any of the supplied HEX values.
+- Do not remove the `#1EFFA2` signature accent.
+- Do not change website content, layout or functionality unnecessarily.
+- Do not introduce additional colors.
+- Do not rebuild the theme switcher.
 
-For every theme:
-
-- Check text readability and contrast.
-- Check buttons and their text.
-- Check hover, active and focus states.
-- Check borders, cards and backgrounds.
-- Check the navbar and theme dropdown.
-- Check form inputs.
-- Check the gallery and overlays.
-- Ensure theme colors do not cause visual layout issues.
-
-Do not modify the existing theme palettes or signature accent color `#1EFFA2`.
-
-## 9. Interactions and Accessibility
-
-Test all interactive components on desktop and mobile:
-
-- Buttons.
-- Navigation links.
-- Theme selection.
-- Dropdown menus.
-- Contact form.
-- Gallery opening and closing.
-- Lightbox interactions.
-- Hover effects.
-- Keyboard navigation.
-- Focus indicators.
-- Touch interactions.
-- Scroll behavior.
-- Animations and transitions.
-
-Ensure hover-dependent functionality is also accessible on touch devices.
-
-Disable or adapt the custom mouse cursor on mobile and touch devices.
-
-## 10. Performance and Visual Issues
-
-Check and fix:
-
-- Images loading incorrectly.
-- Broken assets.
-- Unnecessary layout shifts.
-- Animation glitches.
-- Overlapping fixed elements.
-- Incorrect z-index stacking.
-- Dropdowns hidden behind other components.
-- Modal positioning issues.
-- Excessively heavy animation on mobile.
-- Unnecessary visual effects that negatively affect performance.
-- Console errors related to responsive components.
-
-## 11. Strict Design Preservation
-
-- Preserve the existing website content.
-- Preserve the existing theme switcher and its functionality.
-- Preserve the 10 color themes.
-- Preserve the `#1EFFA2` signature accent.
-- Preserve the existing layout concept and design identity.
-- Do not introduce new colors.
-- Do not redesign the website unnecessarily.
-- Do not remove existing sections or features.
-- Do not introduce unnecessary dependencies.
-- Fix actual issues rather than making arbitrary changes.
-
-## 12. Final Verification
-
-After making the fixes:
-
-- Recheck the website at all listed viewport sizes.
-- Verify both portrait and landscape mobile layouts where applicable.
-- Confirm there is no horizontal overflow.
-- Confirm all sections render correctly.
-- Confirm all buttons and interactions work.
-- Confirm the theme selector works at all breakpoints.
-- Confirm the gallery and lightbox work on mobile and desktop.
-- Confirm all 10 themes remain functional.
-- Confirm the layout is visually balanced across screen sizes.
-
-**Do not stop after identifying problems. Fix the issues directly in the existing codebase and verify the results.**
-
-The goal is to make my portfolio fully responsive, stable, polished and usable across mobile, tablet, laptop and desktop without compromising the existing design or functionality.
+**Final objective:** Add Chrome Storm as a fully functional 11th theme, delivering a premium graphite-and-silver appearance while preserving the existing theme system, signature accent, responsiveness and all current functionality.

@@ -227,7 +227,7 @@ const Contact = () => {
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.6 + i * 0.1 }}
-                whileHover={{ scale: 1.02, x: 6 }}
+                whileHover={{ scale: 1.02, x: 6, transition: { duration: 0.2, delay: 0 } }}
                 className="rounded-2xl p-4 sm:p-6 flex items-center gap-3.5 sm:gap-5 group border border-theme-3 hover:border-signature/75 transition-all duration-300 bg-theme-2 shadow-md min-w-0"
               >
                 <div className="p-3 sm:p-4 rounded-xl bg-theme-3/35 text-theme-5 group-hover:bg-signature group-hover:text-theme-1 group-hover:border-signature transition-all border border-theme-3 flex-shrink-0">
@@ -245,14 +245,15 @@ const Contact = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.9 }}
-              className="rounded-2xl p-4 sm:p-6 flex items-center gap-3.5 sm:gap-5 border border-theme-3 bg-theme-2 shadow-md min-w-0"
+              whileHover={{ scale: 1.02, x: 6, transition: { duration: 0.2, delay: 0 } }}
+              className="rounded-2xl p-4 sm:p-6 flex items-center gap-3.5 sm:gap-5 group border border-theme-3 hover:border-signature/75 transition-all duration-300 bg-theme-2 shadow-md min-w-0 cursor-default"
             >
-              <div className="p-3 sm:p-4 rounded-xl bg-theme-3/35 text-theme-4 border border-theme-3 flex-shrink-0">
+              <div className="p-3 sm:p-4 rounded-xl bg-theme-3/35 text-theme-5 group-hover:bg-signature group-hover:text-theme-1 group-hover:border-signature transition-all border border-theme-3 flex-shrink-0">
                 <HiLocationMarker className="w-5 h-5" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[10px] text-theme-4 uppercase tracking-[0.2em] font-bold">Location</p>
-                <p className="text-xs sm:text-sm text-theme-6 font-medium mt-1">India</p>
+                <p className="text-xs sm:text-sm text-theme-6 group-hover:text-signature font-medium mt-1 transition-colors">India</p>
               </div>
             </motion.div>
           </motion.div>

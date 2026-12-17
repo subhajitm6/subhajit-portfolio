@@ -3,7 +3,7 @@ export const DEFAULT_THEME_ID = 'arctic-ice';
 export const SIGNATURE_ACCENT = '#1EFFA2';
 
 /**
- * 11 Predefined 6-color themes.
+ * 15 Predefined 6-color themes.
  * Color role order per theme:
  * [0] c1: Main page background and darkest base
  * [1] c2: Secondary background, navbar, cards and panels
@@ -64,9 +64,29 @@ export const THEMES = [
     colors: ['#3B1F0E', '#6A2E14', '#A14E22', '#D2693C', '#E8A067', '#FCE9D8'],
   },
   {
-    id: 'chrome-storm',
-    name: 'Chrome Storm',
-    colors: ['#101316', '#282D32', '#505361', '#858F99', '#C1CAD2', '#F1F4F6'],
+    id: 'midnight-violet',
+    name: 'Midnight Violet',
+    colors: ['#0D0B14', '#1E1829', '#352E46', '#6B5F84', '#B8AFCC', '#F4F2FA'],
+  },
+  {
+    id: 'slate-blue',
+    name: 'Slate Blue',
+    colors: ['#111522', '#1E263B', '#303D59', '#536684', '#98A9C4', '#DCE3EF'],
+  },
+  {
+    id: 'vintage-burgundy',
+    name: 'Vintage Burgundy',
+    colors: ['#1D1015', '#421B29', '#702B40', '#A64C61', '#D28B96', '#F1DDE0'],
+  },
+  {
+    id: 'mocha-earth',
+    name: 'Mocha Earth',
+    colors: ['#211B1A', '#382A28', '#60433D', '#916B60', '#C1A094', '#E8D8CE'],
+  },
+  {
+    id: 'sage-garden',
+    name: 'Sage Garden',
+    colors: ['#17251F', '#344B3A', '#65745A', '#A6A078', '#D6C99A', '#F1EBDD'],
   },
 ];
 

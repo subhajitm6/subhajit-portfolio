@@ -1,98 +1,155 @@
-# Add an 11th Theme — Chrome Storm
+# Add 5 New Color Themes to the Existing Portfolio Theme Switcher
 
-Update the existing portfolio theme switcher by adding one new theme named **Chrome Storm**.
+Update my existing portfolio's global theme-switching system by adding **5 new professionally designed color themes**, bringing the total number of available themes from 10 to 15.
 
-Do not modify, remove or rename any of the existing 10 themes. This must be an additional 11th theme that integrates seamlessly with the existing global theme system.
+This is an extension of the existing theme system, not a redesign or replacement.
 
-## 1. New Theme: Chrome Storm
+## 1. Add the Following Five New Themes
 
-Use these six HEX colors exactly as provided:
+Use the exact theme names and HEX codes provided below. Do not modify, approximate, replace or reorder the colors.
 
-| Color | HEX | Usage |
-|---|---|---|
-| Deep Charcoal | `#101316` | Main website background |
-| Dark Graphite | `#282D32` | Navbar, cards and secondary surfaces |
-| Slate Gray | `#505361` | Borders, panels and structural accents |
-| Steel Gray | `#858F99` | Secondary accents, icons and supporting text |
-| Silver | `#C1CAD2` | Highlights, subtitles and secondary text |
-| Chrome White | `#F1F4F6` | Main headings and primary text |
+### Theme 11 — Midnight Violet
+- `#0D0B14`
+- `#1E1829`
+- `#352E46`
+- `#6B5F84`
+- `#B8AFCC`
+- `#F4F2FA`
 
-## 2. Theme Design Direction
+### Theme 12 — Slate Blue
+- `#111522`
+- `#1E263B`
+- `#303D59`
+- `#536684`
+- `#98A9C4`
+- `#DCE3EF`
 
-Create a premium monochromatic metallic aesthetic inspired by chrome, brushed steel and graphite.
+### Theme 13 — Vintage Burgundy
+- `#1D1015`
+- `#421B29`
+- `#702B40`
+- `#A64C61`
+- `#D28B96`
+- `#F1DDE0`
 
-The overall appearance should feel:
+### Theme 14 — Mocha Earth
+- `#211B1A`
+- `#382A28`
+- `#60433D`
+- `#916B60`
+- `#C1A094`
+- `#E8D8CE`
 
-- Sophisticated and professional.
-- Minimalist and modern.
-- Premium and refined.
-- Deep charcoal with layered graphite surfaces.
-- Balanced silver and steel-gray accents.
-- Clean typography with strong contrast.
+### Theme 15 — Sage Garden
+- `#17251F`
+- `#344B3A`
+- `#65745A`
+- `#A6A078`
+- `#D6C99A`
+- `#F1EBDD`
 
-Avoid excessive metallic gradients, shiny chrome effects, neon styling, glowing borders and distracting visual effects.
+## 2. Preserve All Existing Themes
 
-## 3. Global Theme Integration
+The existing 10 themes must remain completely unchanged:
 
-When Chrome Storm is selected, apply its six colors across the entire portfolio:
+1. Midnight Emerald
+2. Sunset Coral
+3. Arctic Ice
+4. Royal Sapphire
+5. Champagne Gold
+6. Dusty Rose
+7. Cyber Lime
+8. Teal Ocean
+9. Amethyst
+10. Burn Copper
 
-- Navbar and navigation links.
-- Hero section and profile image frame.
-- Headings and highlighted text.
-- About section.
-- Skills and technology badges.
-- Experience and timeline.
-- Project cards and buttons.
-- Education and certifications.
-- Contact section and forms.
-- Footer.
-- Photo gallery and lightbox.
-- Dropdowns and floating overlays.
-- Background decorations, borders and dividers.
-- Hover, active and focus states.
-- Scrollbars and interactive elements.
+Do not delete, rename, recolor or modify any existing theme.
 
-Use the existing centralized CSS variables and global theme architecture. Do not hardcode colors separately in individual components.
+The final theme selector must contain all 15 themes.
 
-## 4. Theme Selector Update
+## 3. Integrate Into the Existing Theme Dropdown
 
-- Add Chrome Storm as the 11th option in the existing navbar theme dropdown.
-- Display its name and a preview of all six colors.
-- Ensure its selection indicator works correctly.
-- Preserve the existing dropdown design and functionality.
-- Ensure the new option works on desktop, tablet and mobile.
+- Add the five new themes to the existing navbar Theme dropdown.
+- Display all 15 theme names clearly.
+- Show six small color swatches for each theme.
+- Maintain the existing dropdown design and interaction.
+- Clearly indicate the currently selected theme.
+- Add smooth and subtle hover and selection effects.
+- Ensure the dropdown remains usable on desktop, tablet and mobile.
+- If necessary, make the dropdown scrollable without making it oversized.
 
-## 5. Signature Accent Compatibility
+## 4. Apply Each New Theme Globally
 
-Keep the existing shared signature accent `#1EFFA2`.
+Every new theme must work exactly like the existing themes.
 
-Use it selectively for:
-- Primary CTA buttons.
-- Important highlighted words.
-- Interactive hover states.
-- Timeline points.
-- Active navigation indicators.
-- Cursor details and selected icons.
+When a visitor selects one of the new themes, dynamically update the entire website, including:
 
-Maintain a restrained balance between the monochromatic Chrome Storm palette and the mint signature accent. Do not allow the mint accent to overpower the graphite and silver theme.
+- Page and section backgrounds
+- Navbar and navigation links
+- Hero section and profile area
+- All headings and highlighted words
+- Paragraphs and supporting text
+- About, Skills and Experience sections
+- Projects and project cards
+- Education and Certifications
+- Contact section and form
+- Buttons and CTA elements
+- Photo gallery and lightbox
+- Footer
+- Icons, borders and dividers
+- Dropdowns and floating overlays
+- Hover, focus, active and selected states
+- Scrollbars and decorative elements
 
-## 6. Persistence and Verification
+Nothing should retain colors from the previously selected theme.
 
-- Ensure Chrome Storm can be saved as the visitor's selected theme in localStorage.
-- Restore it correctly after refreshing the page.
-- Ensure switching between Chrome Storm and the other 10 themes works instantly without reloading.
-- Test every section and interactive component.
-- Verify that no colors from the previously selected theme remain after switching.
-- Ensure responsive behavior remains correct across mobile, tablet and desktop.
+## 5. Maintain the Six-Color Distribution System
 
-## Strict Implementation Requirements
+Use all six colors of each new theme throughout the website.
 
-- Keep all existing 10 themes unchanged.
-- Add Chrome Storm as theme number 11.
-- Do not change any of the supplied HEX values.
-- Do not remove the `#1EFFA2` signature accent.
-- Do not change website content, layout or functionality unnecessarily.
+Follow the existing color-role architecture:
+
+1. Color 1: Main background and darkest surfaces.
+2. Color 2: Navbar, cards, panels and secondary backgrounds.
+3. Color 3: Structural accents, borders, badges and supporting UI elements.
+4. Color 4: Buttons, links, highlights and interactive accents.
+5. Color 5: Secondary text, subtitles, icons and supporting highlights.
+6. Color 6: Primary headings and high-contrast readable text.
+
+Do not make every text element white or use only one accent color.
+
+Distribute all six shades intelligently across typography, backgrounds, buttons, hover effects, borders, cards and other UI elements.
+
+## 6. Preserve Existing Functionality
+
+- Keep the current centralized theme configuration.
+- Reuse the existing CSS variables and global theme architecture.
+- Ensure switching themes happens instantly without reloading the page.
+- Save the selected theme in localStorage.
+- Restore the selected theme after refreshing the website.
+- Maintain the existing default theme.
+- Ensure all 15 themes work consistently across the entire portfolio.
 - Do not introduce additional colors.
-- Do not rebuild the theme switcher.
+- Do not use neon, glowing or fluorescent effects.
 
-**Final objective:** Add Chrome Storm as a fully functional 11th theme, delivering a premium graphite-and-silver appearance while preserving the existing theme system, signature accent, responsiveness and all current functionality.
+## 7. Testing and Validation
+
+After implementation:
+
+- Verify that all 15 themes appear in the dropdown.
+- Test each of the five new themes individually.
+- Verify all six colors are used meaningfully.
+- Check that every website section updates correctly.
+- Verify text contrast and readability.
+- Test hover, active and focus states.
+- Verify localStorage persistence after refresh.
+- Check desktop, tablet and mobile layouts.
+- Confirm that the original 10 themes still work exactly as before.
+
+## Final Objective
+
+Extend my existing portfolio theme selector from 10 to 15 themes while preserving the existing architecture and design.
+
+The five new themes must integrate seamlessly with the original themes, and every theme must dynamically control the complete website color system.
+
+**Important: Only add these five themes. Do not rebuild, redesign or unnecessarily modify any existing functionality or theme.**

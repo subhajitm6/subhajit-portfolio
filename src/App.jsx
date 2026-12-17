@@ -5,6 +5,7 @@ import About from './components/About';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
 import Projects from './components/Projects';
+import DeveloperTerminal from './components/DeveloperTerminal';
 import Education from './components/Education';
 import Certifications from './components/Certifications';
 import Contact from './components/Contact';
@@ -65,6 +66,7 @@ function App() {
         <Skills />
         <Experience />
         <Projects />
+        <DeveloperTerminal />
         <Education />
         <Certifications />
         <Contact />
